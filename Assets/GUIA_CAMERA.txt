@@ -1,0 +1,241 @@
+===============================================
+📷 SISTEMA DE CÂMERA ORBITAL - GUIA RÁPIDO
+===============================================
+
+✅ CÓDIGO CRIADO E COMPILADO COM SUCESSO!
+
+===============================================
+📁 ARQUIVOS CRIADOS
+===============================================
+
+✅ /Assets/Scripts/CameraController.cs
+   - Controle orbital de câmera
+   - Rotação mouse e teclado
+   - Zoom
+   - Movimento suave
+
+✅ /Assets/Scripts/CameraPresets.cs
+   - 5 presets de câmera
+   - Atalhos de teclado
+
+✅ /Assets/Scripts/CameraUI.cs
+   - Botões UI para controle
+   - Interface visual
+
+✅ /Assets/Scripts/Editor/CameraSetupMenu.cs
+   - Menu de setup automático
+   - Configuração com 1 clique
+
+===============================================
+🚀 SETUP SUPER RÁPIDO (1 CLIQUE)
+===============================================
+
+1. Unity Editor → Menu Superior
+
+2. Chess → Setup Camera System
+
+3. PRONTO! ✅
+
+O sistema configura tudo automaticamente:
+- Adiciona CameraController à Main Camera
+- Cria BoardCenter em (3.5, 0, 3.5)
+- Cria CameraPresets
+- Configura todos os parâmetros
+
+===============================================
+🎮 CONTROLES
+===============================================
+
+MOUSE:
+------
+🖱️ Botão Direito + Arrastar = Rotacionar câmera
+🖱️ Scroll = Zoom in/out
+
+TECLADO - ROTAÇÃO:
+------------------
+Q = Rotacionar esquerda
+E = Rotacionar direita
+
+TECLADO - ZOOM:
+---------------
+Z = Zoom in
+X = Zoom out
+Scroll = Zoom
+
+TECLADO - COMANDOS:
+-------------------
+C = Resetar câmera (posição padrão)
+F = Inverter tabuleiro (180°)
+
+TECLADO - PRESETS:
+------------------
+1 = Vista Brancas (ideal para jogador branco)
+2 = Vista Pretas (ideal para jogador preto)
+3 = Vista Lateral Esquerda
+4 = Vista Lateral Direita
+5 = Vista Superior (top-down)
+
+===============================================
+🎯 PRESETS DE CÂMERA
+===============================================
+
+1. VISTA BRANCAS
+   Yaw: 45°, Pitch: 45°, Distance: 10
+   → Ideal para jogador branco
+
+2. VISTA PRETAS
+   Yaw: 225°, Pitch: 45°, Distance: 10
+   → Ideal para jogador preto
+
+3. VISTA LATERAL ESQUERDA
+   Yaw: 315°, Pitch: 30°, Distance: 12
+   → Vista lateral do tabuleiro
+
+4. VISTA LATERAL DIREITA
+   Yaw: 135°, Pitch: 30°, Distance: 12
+   → Vista lateral oposta
+
+5. VISTA SUPERIOR
+   Yaw: 0°, Pitch: 89°, Distance: 15
+   → Vista de cima (top-down)
+
+===============================================
+🎨 CRIAR BOTÕES UI (OPCIONAL)
+===============================================
+
+Se quiser botões visuais:
+
+1. Hierarchy → UI → Button
+   Nome: "ViewWhiteButton"
+   Texto: "Vista Brancas"
+
+2. Repetir para:
+   - ViewBlackButton ("Vista Pretas")
+   - FlipBoardButton ("Inverter")
+   - ViewTopButton ("Vista Superior")
+   - ResetButton ("Resetar")
+
+3. Hierarchy → Create Empty
+   Nome: "CameraUI"
+
+4. Add Component: CameraUI
+
+5. Arrastar botões para os campos no Inspector
+
+===============================================
+💻 USO EM CÓDIGO
+===============================================
+
+ROTACIONAR CÂMERA:
+------------------
+
+// Rotação suave para ângulo
+CameraController.Instance.RotateToAngle(
+    yaw: 180f, 
+    pitch: 45f, 
+    distance: 10f, 
+    duration: 0.8f
+);
+
+// Vista brancas
+CameraController.Instance.ViewWhiteSide();
+
+// Vista pretas
+CameraController.Instance.ViewBlackSide();
+
+// Inverter
+CameraController.Instance.FlipBoard();
+
+// Reset
+CameraController.Instance.ResetCamera();
+
+INTEGRAÇÃO COM JOGO:
+--------------------
+
+// Auto-rotacionar no turno
+void OnTurnChanged(bool isWhiteTurn)
+{
+    if (isWhiteTurn)
+        CameraController.Instance.ViewWhiteSide();
+    else
+        CameraController.Instance.ViewBlackSide();
+}
+
+// Rotacionar ao iniciar multiplayer
+void OnMultiplayerStart(bool isWhitePlayer)
+{
+    if (isWhitePlayer)
+        CameraController.Instance.ViewWhiteSide();
+    else
+        CameraController.Instance.ViewBlackSide();
+}
+
+===============================================
+⚙️ AJUSTAR CONFIGURAÇÕES
+===============================================
+
+Main Camera → CameraController:
+
+ORBIT SETTINGS:
+- Distance: 10 (distância da câmera)
+- Pitch: 45 (ângulo vertical)
+- Yaw: 45 (ângulo horizontal)
+
+ROTATION SETTINGS:
+- Rotation Speed: 100 (velocidade teclado)
+- Mouse Rotation Speed: 0.3 (sensibilidade mouse)
+
+ZOOM SETTINGS:
+- Min Distance: 5
+- Max Distance: 20
+- Zoom Speed: 2
+
+SMOOTH MOVEMENT:
+- Smooth Movement: ✅ (movimento suave)
+- Smooth Speed: 5 (velocidade suavização)
+
+===============================================
+🐛 TROUBLESHOOTING
+===============================================
+
+PROBLEMA: Câmera não rotaciona
+SOLUÇÃO: Chess → Setup Camera System
+
+PROBLEMA: Rotação muito sensível
+SOLUÇÃO: Mouse Rotation Speed = 0.1-0.3
+
+PROBLEMA: Teclas não funcionam
+SOLUÇÃO: Verificar Input Manager tem Mouse X/Y
+
+PROBLEMA: Câmera olha lugar errado
+SOLUÇÃO: Board Center = (3.5, 0, 3.5)
+
+===============================================
+✨ FEATURES
+===============================================
+
+✅ Rotação orbital suave
+✅ Zoom dinâmico (5-20)
+✅ 5 presets pré-configurados
+✅ Controle com mouse
+✅ Controle com teclado
+✅ Flip board (180°)
+✅ Reset câmera
+✅ Transições suaves
+✅ Setup automático (1 clique)
+✅ Funciona multiplayer e IA
+
+===============================================
+🎉 PRONTO PARA USAR!
+===============================================
+
+QUICK START:
+1. Menu: Chess → Setup Camera System
+2. Play!
+3. Botão direito do mouse para rotacionar
+4. Scroll para zoom
+5. Teclas 1-5 para presets
+
+Divirta-se! 🎮📷
+
+===============================================
