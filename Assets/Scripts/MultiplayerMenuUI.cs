@@ -134,7 +134,7 @@ public class MultiplayerMenuUI : MonoBehaviour
 
         if (GameStateManager.Instance != null)
         {
-            GameStateManager.Instance.StartGame(false, false, 0);
+            GameStateManager.Instance.StartGame(false, false, 0, true);
         }
     }
 

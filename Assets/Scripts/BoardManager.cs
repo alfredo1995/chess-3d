@@ -75,7 +75,19 @@ public class BoardManager : MonoBehaviour
     {
         if (Chessmans[x, y] == null) return;
 
-        if (Chessmans[x, y].isWhite != isWhiteTurn) return;
+        if (isMultiplayerMode && ChessNetworkBehaviour.Instance != null)
+        {
+            bool isMyPiece = IsMyPieceInMultiplayer(Chessmans[x, y].isWhite);
+            if (!isMyPiece)
+            {
+                Debug.Log($"Não é seu turno! Peça é {'w':'b'}, você joga como {GetMyColorInMultiplayer()}");
+                return;
+            }
+        }
+        else
+        {
+            if (Chessmans[x, y].isWhite != isWhiteTurn) return;
+        }
 
         bool hasAtLeastOneMove = false;
 
@@ -427,6 +439,32 @@ public class BoardManager : MonoBehaviour
         }
 
         return true;
+    }
+
+    private bool IsMyPieceInMultiplayer(bool pieceIsWhite)
+    {
+#if UNITY_NETCODE_GAMEOBJECTS
+        if (Unity.Netcode.NetworkManager.Singleton == null) return true;
+        
+        bool isHost = Unity.Netcode.NetworkManager.Singleton.IsHost;
+        
+        return pieceIsWhite == isHost;
+#else
+        return true;
+#endif
+    }
+
+    private string GetMyColorInMultiplayer()
+    {
+#if UNITY_NETCODE_GAMEOBJECTS
+        if (Unity.Netcode.NetworkManager.Singleton == null) return "unknown";
+        
+        bool isHost = Unity.Netcode.NetworkManager.Singleton.IsHost;
+        
+        return isHost ? "WHITE" : "BLACK";
+#else
+        return "unknown";
+#endif
     }
 }
 

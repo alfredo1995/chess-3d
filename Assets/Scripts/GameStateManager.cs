@@ -57,11 +57,16 @@ public class GameStateManager : MonoBehaviour
 
     public void StartGame(bool aiEnabled, bool aiPlaysWhite, int aiDepth)
     {
-        Debug.Log($"GameStateManager.StartGame() chamado! AI={aiEnabled}, Brancas={aiPlaysWhite}, Depth={aiDepth}");
+        StartGame(aiEnabled, aiPlaysWhite, aiDepth, false);
+    }
+
+    public void StartGame(bool aiEnabled, bool aiPlaysWhite, int aiDepth, bool isMultiplayer)
+    {
+        Debug.Log($"GameStateManager.StartGame() chamado! AI={aiEnabled}, Brancas={aiPlaysWhite}, Depth={aiDepth}, Multiplayer={isMultiplayer}");
         
         if (ChessAI.Instance != null)
         {
-            ChessAI.Instance.isAIEnabled = aiEnabled;
+            ChessAI.Instance.isAIEnabled = aiEnabled && !isMultiplayer;
             ChessAI.Instance.isAIWhite = aiPlaysWhite;
             ChessAI.Instance.searchDepth = aiDepth;
         }
@@ -69,6 +74,7 @@ public class GameStateManager : MonoBehaviour
         if (BoardManager.Instance != null)
         {
             Debug.Log("Chamando BoardManager.ResetGame()...");
+            BoardManager.Instance.SetMultiplayerMode(isMultiplayer);
             BoardManager.Instance.ResetGame();
         }
         else

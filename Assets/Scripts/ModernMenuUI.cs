@@ -116,7 +116,8 @@ public class ModernMenuUI : MonoBehaviour
 
     private void OnMultiplayerClicked()
     {
-        ShowSettings();
+        if (mainMenuPanel != null) mainMenuPanel.SetActive(false);
+        if (settingsPanel != null) settingsPanel.SetActive(false);
         
         MultiplayerMenuUI multiplayerUI = FindFirstObjectByType<MultiplayerMenuUI>();
         if (multiplayerUI != null)

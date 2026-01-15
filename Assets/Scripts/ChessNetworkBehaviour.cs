@@ -15,6 +15,8 @@ public class ChessNetworkBehaviour : MonoBehaviour
 #if UNITY_NETCODE_GAMEOBJECTS
     private NetworkVariable<bool> isWhiteTurnNetwork = new NetworkVariable<bool>(true, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);
     private NetworkVariable<bool> isMultiplayerGame = new NetworkVariable<bool>(false, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);
+    private NetworkVariable<ulong> whitePlayerId = new NetworkVariable<ulong>(0, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);
+    private NetworkVariable<ulong> blackPlayerId = new NetworkVariable<ulong>(1, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);
 
     public bool IsWhiteTurn => isWhiteTurnNetwork.Value;
     public bool IsMultiplayerGame => isMultiplayerGame.Value;
@@ -44,6 +46,31 @@ public class ChessNetworkBehaviour : MonoBehaviour
         {
             isMultiplayerGame.Value = true;
             isWhiteTurnNetwork.Value = true;
+            
+            whitePlayerId.Value = Unity.Netcode.NetworkManager.Singleton.LocalClientId;
+            
+            Unity.Netcode.NetworkManager.Singleton.OnClientConnectedCallback += OnClientConnected;
+        }
+        
+        Debug.Log($"Network spawned! IsServer={IsServer}, IsClient={IsClient}, ClientId={OwnerClientId}");
+    }
+
+    private void OnClientConnected(ulong clientId)
+    {
+        if (IsServer && clientId != whitePlayerId.Value)
+        {
+            blackPlayerId.Value = clientId;
+            Debug.Log($"Black player assigned: ClientId {clientId}");
+        }
+    }
+
+    public override void OnNetworkDespawn()
+    {
+        base.OnNetworkDespawn();
+        
+        if (IsServer)
+        {
+            Unity.Netcode.NetworkManager.Singleton.OnClientConnectedCallback -= OnClientConnected;
         }
     }
 
@@ -86,8 +113,10 @@ public class ChessNetworkBehaviour : MonoBehaviour
 
     private bool ValidatePlayerTurn(ulong clientId)
     {
-        bool isWhitePlayer = clientId == 0;
+        bool isWhitePlayer = (clientId == whitePlayerId.Value);
         bool isCurrentTurnWhite = isWhiteTurnNetwork.Value;
+        
+        Debug.Log($"Validating turn: ClientId={clientId}, IsWhite={isWhitePlayer}, WhiteTurn={isCurrentTurnWhite}");
         
         return isWhitePlayer == isCurrentTurnWhite;
     }
