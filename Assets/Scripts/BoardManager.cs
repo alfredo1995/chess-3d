@@ -114,6 +114,11 @@ public class BoardManager : MonoBehaviour
         selectedChessman.GetComponent<MeshRenderer>().material = selectedMat;
 
         BoardHighlights.Instance.HighLightAllowedMoves(allowedMoves);
+
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.PlaySelectSound();
+        }
     }
 
     public void ExecuteAIMove(int fromX, int fromY, int toX, int toY)
@@ -151,14 +156,18 @@ public class BoardManager : MonoBehaviour
             }
 
             Chessman c = Chessmans[x, y];
+            bool isCapture = false;
 
             if (c != null && c.isWhite != isWhiteTurn)
             {
-                // Capture a piece
+                isCapture = true;
 
                 if (c.GetType() == typeof(King))
                 {
-                    // End the game
+                    if (AudioManager.Instance != null)
+                    {
+                        AudioManager.Instance.PlayCaptureSound();
+                    }
                     EndGame();
                     return;
                 }
@@ -168,6 +177,7 @@ public class BoardManager : MonoBehaviour
             }
             if (x == EnPassantMove[0] && y == EnPassantMove[1])
             {
+                isCapture = true;
                 if (isWhiteTurn)
                     c = Chessmans[x, y - 1];
                 else
@@ -180,14 +190,14 @@ public class BoardManager : MonoBehaviour
             EnPassantMove[1] = -1;
             if (selectedChessman.GetType() == typeof(Pawn))
             {
-                if(y == 7) // White Promotion
+                if(y == 7)
                 {
                     activeChessman.Remove(selectedChessman.gameObject);
                     Destroy(selectedChessman.gameObject);
                     SpawnChessman(1, x, y, true);
                     selectedChessman = Chessmans[x, y];
                 }
-                else if (y == 0) // Black Promotion
+                else if (y == 0)
                 {
                     activeChessman.Remove(selectedChessman.gameObject);
                     Destroy(selectedChessman.gameObject);
@@ -206,6 +216,18 @@ public class BoardManager : MonoBehaviour
             selectedChessman.SetPosition(x, y);
             Chessmans[x, y] = selectedChessman;
             isWhiteTurn = !isWhiteTurn;
+
+            if (AudioManager.Instance != null)
+            {
+                if (isCapture)
+                {
+                    AudioManager.Instance.PlayCaptureSound();
+                }
+                else
+                {
+                    AudioManager.Instance.PlayMoveSound();
+                }
+            }
         }
 
         if (previousMat != null)
@@ -467,8 +489,11 @@ public class BoardManager : MonoBehaviour
             return false;
         }
 
+        bool isCapture = false;
+
         if (Chessmans[toX, toY] != null)
         {
+            isCapture = true;
             Chessman capturedPiece = Chessmans[toX, toY];
             
             if (capturedPiece.GetType() == typeof(King))
@@ -476,6 +501,11 @@ public class BoardManager : MonoBehaviour
                 activeChessman.Remove(capturedPiece.gameObject);
                 Destroy(capturedPiece.gameObject);
                 Chessmans[toX, toY] = null;
+                
+                if (AudioManager.Instance != null)
+                {
+                    AudioManager.Instance.PlayCaptureSound();
+                }
                 
                 EndGame();
                 return true;
@@ -498,6 +528,18 @@ public class BoardManager : MonoBehaviour
             selectedChessman = null;
             if (BoardHighlights.Instance != null)
                 BoardHighlights.Instance.HideHighlights();
+        }
+
+        if (AudioManager.Instance != null)
+        {
+            if (isCapture)
+            {
+                AudioManager.Instance.PlayCaptureSound();
+            }
+            else
+            {
+                AudioManager.Instance.PlayMoveSound();
+            }
         }
 
         return true;

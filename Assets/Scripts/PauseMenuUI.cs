@@ -6,6 +6,7 @@ public class PauseMenuUI : MonoBehaviour
 
     private GUIStyle titleStyle;
     private GUIStyle buttonStyle;
+    private GUIStyle labelStyle;
     private GUIStyle boxStyle;
     private bool stylesInitialized = false;
 
@@ -24,6 +25,11 @@ public class PauseMenuUI : MonoBehaviour
         buttonStyle.fontStyle = FontStyle.Bold;
         buttonStyle.alignment = TextAnchor.MiddleCenter;
         buttonStyle.normal.textColor = Color.white;
+
+        labelStyle = new GUIStyle(GUI.skin.label);
+        labelStyle.fontSize = 20;
+        labelStyle.alignment = TextAnchor.MiddleLeft;
+        labelStyle.normal.textColor = Color.white;
 
         boxStyle = new GUIStyle(GUI.skin.box);
         boxStyle.normal.background = MakeTex(2, 2, new Color(0f, 0f, 0f, 0.9f));
@@ -76,12 +82,21 @@ public class PauseMenuUI : MonoBehaviour
         float buttonHeight = 60f;
         float buttonX = centerX - buttonWidth / 2f;
 
-        if (GUI.Button(new Rect(buttonX, centerY - 50, buttonWidth, buttonHeight), "CONTINUAR", buttonStyle))
+        if (GUI.Button(new Rect(buttonX, centerY - 80, buttonWidth, buttonHeight), "CONTINUAR", buttonStyle))
         {
             TogglePause();
         }
 
-        if (GUI.Button(new Rect(buttonX, centerY + 30, buttonWidth, buttonHeight), "REINICIAR PARTIDA", buttonStyle))
+        float toggleY = centerY + 10;
+        GUI.Label(new Rect(buttonX, toggleY, 150, 30), "Áudio:", labelStyle);
+        bool currentMuteState = AudioManager.Instance != null && AudioManager.Instance.IsMuted();
+        bool newMuteState = GUI.Toggle(new Rect(buttonX + 160, toggleY, 140, 30), !currentMuteState, !currentMuteState ? "Ligado" : "Desligado");
+        if (newMuteState != !currentMuteState && AudioManager.Instance != null)
+        {
+            AudioManager.Instance.SetMute(!newMuteState);
+        }
+
+        if (GUI.Button(new Rect(buttonX, centerY + 60, buttonWidth, buttonHeight), "REINICIAR PARTIDA", buttonStyle))
         {
             TogglePause();
             if (ChessAI.Instance != null)
@@ -98,13 +113,13 @@ public class PauseMenuUI : MonoBehaviour
             }
         }
 
-        if (GUI.Button(new Rect(buttonX, centerY + 110, buttonWidth, buttonHeight), "MENU PRINCIPAL", buttonStyle))
+        if (GUI.Button(new Rect(buttonX, centerY + 140, buttonWidth, buttonHeight), "MENU PRINCIPAL", buttonStyle))
         {
             TogglePause();
             GameStateManager.Instance.ReturnToMainMenu();
         }
 
-        if (GUI.Button(new Rect(buttonX, centerY + 190, buttonWidth, buttonHeight), "SAIR", buttonStyle))
+        if (GUI.Button(new Rect(buttonX, centerY + 220, buttonWidth, buttonHeight), "SAIR", buttonStyle))
         {
             GameStateManager.Instance.QuitGame();
         }

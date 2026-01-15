@@ -20,9 +20,6 @@ public class GameHUD : MonoBehaviour
     public TextMeshProUGUI blackPlayerStatsText;
     public Image blackPlayerTurnIndicator;
 
-    [Header("Camera Controls Info")]
-    public TextMeshProUGUI cameraControlsText;
-
     [Header("Turn Indicator Colors")]
     public Color activeTurnColor = Color.green;
     public Color inactiveTurnColor = Color.gray;
@@ -42,18 +39,6 @@ public class GameHUD : MonoBehaviour
     private void Start()
     {
         HideHUD();
-        SetupCameraControlsText();
-    }
-
-    private void SetupCameraControlsText()
-    {
-        if (cameraControlsText != null)
-        {
-            cameraControlsText.text = "ROTACIONAR CÂMERA:\n" +
-                                      "Botão Direito do Mouse | Q/E Rotação | Scroll Zoom\n" +
-                                      "1: Vista Brancas | 2: Vista Pretas | F: Inverter";
-            cameraControlsText.fontSize = 22;
-        }
     }
 
     private void Update()

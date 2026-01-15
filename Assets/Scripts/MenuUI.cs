@@ -10,6 +10,7 @@ public class MenuUI : MonoBehaviour
     private GUIStyle buttonStyle;
     private GUIStyle labelStyle;
     private GUIStyle boxStyle;
+    private GUIStyle instructionsStyle;
     private bool stylesInitialized = false;
 
     private void InitializeStyles()
@@ -32,6 +33,11 @@ public class MenuUI : MonoBehaviour
         labelStyle.fontSize = 20;
         labelStyle.alignment = TextAnchor.MiddleLeft;
         labelStyle.normal.textColor = Color.white;
+
+        instructionsStyle = new GUIStyle(GUI.skin.label);
+        instructionsStyle.fontSize = 16;
+        instructionsStyle.alignment = TextAnchor.MiddleLeft;
+        instructionsStyle.normal.textColor = new Color(0.8f, 0.8f, 0.8f);
 
         boxStyle = new GUIStyle(GUI.skin.box);
         boxStyle.normal.background = MakeTex(2, 2, new Color(0f, 0f, 0f, 0.8f));
@@ -57,9 +63,9 @@ public class MenuUI : MonoBehaviour
         GUI.Label(new Rect(centerX - 300, centerY - 250, 600, 80), "XADREZ 3D", titleStyle);
 
         float menuWidth = 400f;
-        float menuHeight = 450f;
+        float menuHeight = 500f;
         float menuX = centerX - menuWidth / 2f;
-        float menuY = centerY - 100;
+        float menuY = centerY - 120;
 
         GUILayout.BeginArea(new Rect(menuX, menuY, menuWidth, menuHeight));
 
@@ -103,6 +109,18 @@ public class MenuUI : MonoBehaviour
             GUILayout.Label($"Profundidade de busca: {aiDepth}", labelStyle);
         }
 
+        GUILayout.Space(20);
+
+        GUILayout.BeginHorizontal();
+        GUILayout.Label("Áudio:", labelStyle, GUILayout.Width(200));
+        bool currentMuteState = AudioManager.Instance != null && AudioManager.Instance.IsMuted();
+        bool newMuteState = GUILayout.Toggle(!currentMuteState, !currentMuteState ? "Ligado" : "Desligado", GUILayout.Width(100));
+        if (newMuteState != !currentMuteState && AudioManager.Instance != null)
+        {
+            AudioManager.Instance.SetMute(!newMuteState);
+        }
+        GUILayout.EndHorizontal();
+
         GUILayout.Space(30);
 
         if (GUILayout.Button("SAIR", buttonStyle, GUILayout.Height(50)))
@@ -112,7 +130,14 @@ public class MenuUI : MonoBehaviour
 
         GUILayout.EndArea();
 
-        GUI.Label(new Rect(10, screenHeight - 30, 400, 30), "Controles: Mouse para jogar | ESC para pausar", labelStyle);
+        float instructionsY = screenHeight - 120;
+        GUI.Label(new Rect(10, instructionsY, screenWidth - 20, 110), 
+            "CONTROLES DO JOGO:\n" +
+            "Mouse: Selecionar e mover peças | ESC: Pausar\n\n" +
+            "CONTROLES DA CÂMERA:\n" +
+            "Botão Direito: Rotacionar | Scroll: Zoom | Q/E: Rotação\n" +
+            "1: Vista Brancas | 2: Vista Pretas | F: Inverter | T: Vista Superior", 
+            instructionsStyle);
     }
 
     private string GetDifficultyName(int depth)
