@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -97,6 +97,21 @@ public class BoardManager : MonoBehaviour
         BoardHighlights.Instance.HighLightAllowedMoves(allowedMoves);
     }
 
+    public void ExecuteAIMove(int fromX, int fromY, int toX, int toY)
+    {
+        selectedChessman = Chessmans[fromX, fromY];
+        if (selectedChessman == null) return;
+
+        previousMat = selectedChessman.GetComponent<MeshRenderer>().material;
+
+        allowedMoves = selectedChessman.PossibleMoves();
+
+        if (allowedMoves[toX, toY])
+        {
+            MoveChessman(toX, toY);
+        }
+    }
+
     private void MoveChessman(int x, int y)
     {
         if (allowedMoves[x, y])
@@ -159,10 +174,22 @@ public class BoardManager : MonoBehaviour
             isWhiteTurn = !isWhiteTurn;
         }
 
-        selectedChessman.GetComponent<MeshRenderer>().material = previousMat;
+        if (previousMat != null)
+            selectedChessman.GetComponent<MeshRenderer>().material = previousMat;
 
         BoardHighlights.Instance.HideHighlights();
         selectedChessman = null;
+
+        if (ChessAI.Instance != null && ChessAI.Instance.isAIEnabled && ChessAI.Instance.isAIWhite == isWhiteTurn)
+        {
+            StartCoroutine(DelayedAIMove());
+        }
+    }
+
+    private IEnumerator DelayedAIMove()
+    {
+        yield return new WaitForSeconds(0.5f);
+        ChessAI.Instance.MakeAIMove();
     }
 
     private void UpdateSelection()
