@@ -2,6 +2,8 @@ using UnityEngine;
 
 public class AIController : MonoBehaviour
 {
+    public static AIController Instance { get; private set; }
+
     [Header("AI Settings")]
     public bool aiEnabledAtStart = true;
     public bool aiPlaysWhite = false;
@@ -10,6 +12,11 @@ public class AIController : MonoBehaviour
     public int searchDepth = 4;
 
     private ChessAI chessAI;
+
+    private void Awake()
+    {
+        Instance = this;
+    }
 
     private void Start()
     {
@@ -38,6 +45,9 @@ public class AIController : MonoBehaviour
 
     private void Update()
     {
+        if (GameStateManager.Instance != null && GameStateManager.Instance.CurrentState != GameState.Playing)
+            return;
+
         if (Input.GetKeyDown(KeyCode.Space))
         {
             ToggleAI();
@@ -103,6 +113,7 @@ public class AIController : MonoBehaviour
     private void OnGUI()
     {
         if (chessAI == null) return;
+        if (GameStateManager.Instance != null && GameStateManager.Instance.CurrentState != GameState.Playing) return;
 
         float margin = 10f;
         float width = 300f;
@@ -129,6 +140,6 @@ public class AIController : MonoBehaviour
         yPos += height;
 
         GUI.Label(new Rect(margin + 10, yPos, width - 20, height), 
-            "[↑↓] Ajustar Profundidade");
+            "[↑↓] Ajustar Profundidade | [ESC] Pausar");
     }
 }

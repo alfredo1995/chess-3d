@@ -34,13 +34,20 @@ public class BoardManager : MonoBehaviour
     void Start()
     {
         Instance = this;
-        SpawnAllChessmans();
         EnPassantMove = new int[2] { -1, -1 };
+        
+        if (GameStateManager.Instance != null && GameStateManager.Instance.CurrentState == GameState.Playing)
+        {
+            SpawnAllChessmans();
+        }
     }
 
     // Update is called once per frame
     void Update()
     {
+        if (GameStateManager.Instance != null && GameStateManager.Instance.CurrentState != GameState.Playing)
+            return;
+
         UpdateSelection();
 
         if (Input.GetMouseButtonDown(0))
@@ -49,19 +56,14 @@ public class BoardManager : MonoBehaviour
             {
                 if (selectedChessman == null)
                 {
-                    // Select the chessman
                     SelectChessman(selectionX, selectionY);
                 }
                 else
                 {
-                    // Move the chessman
                     MoveChessman(selectionX, selectionY);
                 }
             }
         }
-
-        if (Input.GetKey("escape"))
-            Application.Quit();
     }
 
     private void SelectChessman(int x, int y)
@@ -299,19 +301,53 @@ public class BoardManager : MonoBehaviour
 
     private void EndGame()
     {
-        if (isWhiteTurn)
-            Debug.Log("White wins");
-        else
-            Debug.Log("Black wins");
+        string winner = isWhiteTurn ? "BRANCAS VENCEM!" : "PRETAS VENCEM!";
+        
+        Debug.Log(winner);
 
-        foreach (GameObject go in activeChessman)
+        if (GameStateManager.Instance != null)
         {
-            Destroy(go);
+            GameStateManager.Instance.EndGame(winner);
+        }
+    }
+
+    public void ResetGame()
+    {
+        ClearBoard();
+        SpawnAllChessmans();
+        isWhiteTurn = true;
+        EnPassantMove = new int[2] { -1, -1 };
+        selectedChessman = null;
+        BoardHighlights.Instance.HideHighlights();
+
+        if (ChessAI.Instance != null && ChessAI.Instance.isAIEnabled && ChessAI.Instance.isAIWhite)
+        {
+            StartCoroutine(DelayedAIMove());
+        }
+    }
+
+    public void ClearBoard()
+    {
+        if (activeChessman != null)
+        {
+            foreach (GameObject go in activeChessman)
+            {
+                if (go != null)
+                    Destroy(go);
+            }
+            activeChessman.Clear();
         }
 
-        isWhiteTurn = true;
-        BoardHighlights.Instance.HideHighlights();
-        SpawnAllChessmans();
+        if (Chessmans != null)
+        {
+            for (int x = 0; x < 8; x++)
+            {
+                for (int y = 0; y < 8; y++)
+                {
+                    Chessmans[x, y] = null;
+                }
+            }
+        }
     }
 }
 

@@ -1,0 +1,149 @@
+using UnityEngine;
+
+public class MenuUI : MonoBehaviour
+{
+    private bool aiEnabled = true;
+    private bool aiPlaysWhite = false;
+    private int aiDepth = 4;
+
+    private GUIStyle titleStyle;
+    private GUIStyle buttonStyle;
+    private GUIStyle labelStyle;
+    private GUIStyle boxStyle;
+    private bool stylesInitialized = false;
+
+    private void InitializeStyles()
+    {
+        if (stylesInitialized) return;
+
+        titleStyle = new GUIStyle(GUI.skin.label);
+        titleStyle.fontSize = 48;
+        titleStyle.fontStyle = FontStyle.Bold;
+        titleStyle.alignment = TextAnchor.MiddleCenter;
+        titleStyle.normal.textColor = Color.white;
+
+        buttonStyle = new GUIStyle(GUI.skin.button);
+        buttonStyle.fontSize = 24;
+        buttonStyle.fontStyle = FontStyle.Bold;
+        buttonStyle.alignment = TextAnchor.MiddleCenter;
+        buttonStyle.normal.textColor = Color.white;
+
+        labelStyle = new GUIStyle(GUI.skin.label);
+        labelStyle.fontSize = 20;
+        labelStyle.alignment = TextAnchor.MiddleLeft;
+        labelStyle.normal.textColor = Color.white;
+
+        boxStyle = new GUIStyle(GUI.skin.box);
+        boxStyle.normal.background = MakeTex(2, 2, new Color(0f, 0f, 0f, 0.8f));
+
+        stylesInitialized = true;
+    }
+
+    private void OnGUI()
+    {
+        if (GameStateManager.Instance == null || GameStateManager.Instance.CurrentState != GameState.MainMenu)
+            return;
+
+        InitializeStyles();
+
+        float screenWidth = Screen.width;
+        float screenHeight = Screen.height;
+
+        GUI.Box(new Rect(0, 0, screenWidth, screenHeight), "", boxStyle);
+
+        float centerX = screenWidth / 2f;
+        float centerY = screenHeight / 2f;
+
+        GUI.Label(new Rect(centerX - 300, centerY - 250, 600, 80), "XADREZ 3D", titleStyle);
+
+        float menuWidth = 400f;
+        float menuHeight = 450f;
+        float menuX = centerX - menuWidth / 2f;
+        float menuY = centerY - 100;
+
+        GUILayout.BeginArea(new Rect(menuX, menuY, menuWidth, menuHeight));
+
+        GUILayout.Space(20);
+
+        if (GUILayout.Button("JOGAR", buttonStyle, GUILayout.Height(60)))
+        {
+            GameStateManager.Instance.StartGame(aiEnabled, aiPlaysWhite, aiDepth);
+        }
+
+        GUILayout.Space(30);
+
+        GUILayout.Label("CONFIGURAÇÕES", labelStyle);
+        GUILayout.Space(10);
+
+        GUILayout.BeginHorizontal();
+        GUILayout.Label("IA Ativada:", labelStyle, GUILayout.Width(200));
+        aiEnabled = GUILayout.Toggle(aiEnabled, aiEnabled ? "Sim" : "Não", GUILayout.Width(100));
+        GUILayout.EndHorizontal();
+
+        if (aiEnabled)
+        {
+            GUILayout.Space(10);
+
+            GUILayout.BeginHorizontal();
+            GUILayout.Label("IA Joga com:", labelStyle, GUILayout.Width(200));
+            aiPlaysWhite = GUILayout.Toggle(aiPlaysWhite, aiPlaysWhite ? "Brancas" : "Pretas", GUILayout.Width(100));
+            GUILayout.EndHorizontal();
+
+            GUILayout.Space(10);
+
+            GUILayout.BeginHorizontal();
+            GUILayout.Label($"Dificuldade: {GetDifficultyName(aiDepth)}", labelStyle, GUILayout.Width(300));
+            GUILayout.EndHorizontal();
+
+            GUILayout.BeginHorizontal();
+            aiDepth = (int)GUILayout.HorizontalSlider(aiDepth, 1, 6, GUILayout.Width(menuWidth - 20));
+            GUILayout.EndHorizontal();
+
+            GUILayout.Space(5);
+            GUILayout.Label($"Profundidade de busca: {aiDepth}", labelStyle);
+        }
+
+        GUILayout.Space(30);
+
+        if (GUILayout.Button("SAIR", buttonStyle, GUILayout.Height(50)))
+        {
+            GameStateManager.Instance.QuitGame();
+        }
+
+        GUILayout.EndArea();
+
+        GUI.Label(new Rect(10, screenHeight - 30, 400, 30), "Controles: Mouse para jogar | ESC para pausar", labelStyle);
+    }
+
+    private string GetDifficultyName(int depth)
+    {
+        switch (depth)
+        {
+            case 1:
+            case 2:
+                return "Fácil";
+            case 3:
+            case 4:
+                return "Médio";
+            case 5:
+            case 6:
+                return "Difícil";
+            default:
+                return "Médio";
+        }
+    }
+
+    private Texture2D MakeTex(int width, int height, Color col)
+    {
+        Color[] pix = new Color[width * height];
+        for (int i = 0; i < pix.Length; i++)
+        {
+            pix[i] = col;
+        }
+
+        Texture2D result = new Texture2D(width, height);
+        result.SetPixels(pix);
+        result.Apply();
+        return result;
+    }
+}
