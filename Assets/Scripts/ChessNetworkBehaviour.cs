@@ -17,9 +17,23 @@ public class ChessNetworkBehaviour : MonoBehaviour
     private NetworkVariable<bool> isMultiplayerGame = new NetworkVariable<bool>(false, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);
     private NetworkVariable<ulong> whitePlayerId = new NetworkVariable<ulong>(0, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);
     private NetworkVariable<ulong> blackPlayerId = new NetworkVariable<ulong>(1, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);
+    
+    private NetworkVariable<Unity.Collections.FixedString64Bytes> whitePlayerName = new NetworkVariable<Unity.Collections.FixedString64Bytes>(
+        new Unity.Collections.FixedString64Bytes("Brancas"), 
+        NetworkVariableReadPermission.Everyone, 
+        NetworkVariableWritePermission.Server
+    );
+    
+    private NetworkVariable<Unity.Collections.FixedString64Bytes> blackPlayerName = new NetworkVariable<Unity.Collections.FixedString64Bytes>(
+        new Unity.Collections.FixedString64Bytes("Pretas"), 
+        NetworkVariableReadPermission.Everyone, 
+        NetworkVariableWritePermission.Server
+    );
 
     public bool IsWhiteTurn => isWhiteTurnNetwork.Value;
     public bool IsMultiplayerGame => isMultiplayerGame.Value;
+    public string WhitePlayerName => whitePlayerName.Value.ToString();
+    public string BlackPlayerName => blackPlayerName.Value.ToString();
 #else
     public bool IsWhiteTurn => true;
     public bool IsMultiplayerGame => false;
@@ -49,8 +63,23 @@ public class ChessNetworkBehaviour : MonoBehaviour
             
             whitePlayerId.Value = Unity.Netcode.NetworkManager.Singleton.LocalClientId;
             
+            if (PlayerData.Instance != null)
+            {
+                whitePlayerName.Value = new Unity.Collections.FixedString64Bytes(PlayerData.Instance.PlayerName);
+            }
+            
             Unity.Netcode.NetworkManager.Singleton.OnClientConnectedCallback += OnClientConnected;
         }
+        else
+        {
+            if (PlayerData.Instance != null)
+            {
+                SendPlayerNameServerRpc(PlayerData.Instance.PlayerName);
+            }
+        }
+        
+        whitePlayerName.OnValueChanged += OnPlayerNamesChanged;
+        blackPlayerName.OnValueChanged += OnPlayerNamesChanged;
         
         Debug.Log($"Network spawned! IsServer={IsServer}, IsClient={IsClient}, ClientId={OwnerClientId}");
     }
@@ -64,9 +93,40 @@ public class ChessNetworkBehaviour : MonoBehaviour
         }
     }
 
+    [ServerRpc(RequireOwnership = false)]
+    private void SendPlayerNameServerRpc(string playerName, ServerRpcParams serverRpcParams = default)
+    {
+        var clientId = serverRpcParams.Receive.SenderClientId;
+        
+        if (clientId == blackPlayerId.Value)
+        {
+            blackPlayerName.Value = new Unity.Collections.FixedString64Bytes(playerName);
+            Debug.Log($"Black player name set to: {playerName}");
+        }
+    }
+
+    private void OnPlayerNamesChanged(Unity.Collections.FixedString64Bytes oldValue, Unity.Collections.FixedString64Bytes newValue)
+    {
+        UpdateGameHUD();
+    }
+
+    private void UpdateGameHUD()
+    {
+        if (GameHUD.Instance != null)
+        {
+            GameHUD.Instance.SetupPlayers(WhitePlayerName, BlackPlayerName);
+            
+            bool isWhitePlayer = Unity.Netcode.NetworkManager.Singleton.LocalClientId == whitePlayerId.Value;
+            GameHUD.Instance.SetLocalPlayerIndicator(isWhitePlayer);
+        }
+    }
+
     public override void OnNetworkDespawn()
     {
         base.OnNetworkDespawn();
+        
+        whitePlayerName.OnValueChanged -= OnPlayerNamesChanged;
+        blackPlayerName.OnValueChanged -= OnPlayerNamesChanged;
         
         if (IsServer)
         {
@@ -138,6 +198,40 @@ public class ChessNetworkBehaviour : MonoBehaviour
         {
             BoardManager.Instance.ResetGame();
         }
+    }
+
+    [ServerRpc(RequireOwnership = false)]
+    public void EndGameServerRpc(bool whiteWon, ServerRpcParams serverRpcParams = default)
+    {
+        if (IsServer)
+        {
+            EndGameClientRpc(whiteWon);
+        }
+    }
+
+    [ClientRpc]
+    private void EndGameClientRpc(bool whiteWon)
+    {
+        if (PlayerData.Instance == null) return;
+
+        bool isWhitePlayer = Unity.Netcode.NetworkManager.Singleton.LocalClientId == whitePlayerId.Value;
+        bool playerWon = (isWhitePlayer && whiteWon) || (!isWhitePlayer && !whiteWon);
+
+        if (playerWon)
+        {
+            PlayerData.Instance.AddWin();
+        }
+        else
+        {
+            PlayerData.Instance.AddLoss();
+        }
+
+        if (GameHUD.Instance != null)
+        {
+            GameHUD.Instance.UpdatePlayerStats();
+        }
+
+        Debug.Log($"Jogo finalizado! Brancas venceram: {whiteWon}, Você venceu: {playerWon}");
     }
 #else
     public void RequestMoveServerRpc(int fromX, int fromY, int toX, int toY)

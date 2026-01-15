@@ -98,6 +98,12 @@ public class GameStateManager : MonoBehaviour
         {
             BoardManager.Instance.ClearBoard();
         }
+        
+        if (AIInfoPanel.Instance != null)
+        {
+            AIInfoPanel.Instance.HidePanel();
+        }
+        
         SetState(GameState.MainMenu);
     }
 

@@ -1,0 +1,439 @@
+==============================================
+IMPORTANTE: CORREÇÃO DE SOBREPOSIÇÃO
+==============================================
+
+PROBLEMA IDENTIFICADO:
+- O painel "Controles da IA" (OnGUI) estava no canto superior
+  esquerdo e sobrepunha elementos do multiplayer
+
+SOLUÇÃO APLICADA:
+1. Painel OnGUI movido para CANTO INFERIOR ESQUERDO
+   - yPos alterado de: margin
+   - yPos alterado para: Screen.height - boxHeight - margin
+
+2. Painel OnGUI OCULTO durante partidas multiplayer
+   - Verificação adicionada: if (NetworkManager.Singleton.IsClient) return;
+   - Garante que não aparece em sessões de rede
+
+RESULTADO:
+✅ Painel não sobrepõe mais elementos do multiplayer
+✅ Painel só aparece em partidas locais contra IA
+✅ Posicionado no canto inferior esquerdo
+
+==============================================
+PAINEL DE INFORMAÇÕES DA IA - IMPLEMENTAÇÃO
+==============================================
+
+Data: [Agora]
+Localização: Parte inferior da tela
+
+==============================================
+VISÃO GERAL
+==============================================
+
+Foi criado um painel de informações na parte inferior da tela para
+exibir o status do sistema de IA durante partidas contra o computador.
+
+O painel mostra:
+- 🤖 Status da IA (Pensando / Aguardando)
+- Nível de dificuldade (Fácil / Médio / Difícil / Expert)
+- Profundidade de busca (número de jogadas previstas)
+
+==============================================
+ESTRUTURA CRIADA
+==============================================
+
+Hierarquia UI:
+```
+ChessUI (AIInfoPanel component)
+  └─ AIInfoPanel (GameObject - parte inferior)
+      └─ AIStatusText (TextMeshProUGUI)
+```
+
+Posicionamento:
+- Ancorado na parte inferior da tela (Y = 0)
+- Largura: Toda tela menos 40px de margem
+- Altura: 60px
+- Offset vertical: 10px do fundo
+
+==============================================
+COMPONENTES CRIADOS
+==============================================
+
+1. AINFO PANEL (GameObject)
+   ------------------------
+   - RectTransform:
+     * AnchorMin: (0, 0) - canto inferior esquerdo
+     * AnchorMax: (1, 0) - canto inferior direito
+     * Pivot: (0.5, 0) - base centralizada
+     * AnchoredPosition: (0, 10) - 10px acima da base
+     * SizeDelta: (-40, 60) - largura total -40px, altura 60px
+
+   - Image (Background):
+     * Cor: Preto semi-transparente (0.1, 0.1, 0.1, 0.8)
+     * Função: Fundo do painel
+
+2. AIStatusText (TextMeshProUGUI)
+   -------------------------------
+   - Layout: Stretch completo (preenche painel)
+   - Texto padrão: "🤖 IA: Pensando... | Dificuldade: MÉDIO | Profundidade: 3"
+   - Fonte: 14px, Negrito
+   - Alinhamento: Centro
+   - Cor: Branco (0.9, 0.9, 0.9, 1.0)
+   - OverflowMode: Truncate
+
+3. AIInfoPanel.cs (Script)
+   ------------------------
+   Singleton pattern para controle do painel
+   
+   Propriedades públicas:
+   - panelRoot: Referência ao GameObject do painel
+   - statusText: Referência ao TextMeshProUGUI
+   - thinkingText: Texto quando IA está pensando
+   - idleText: Texto quando IA está aguardando
+
+   Métodos principais:
+   - ShowPanel(): Mostra o painel
+   - HidePanel(): Oculta o painel
+   - SetThinking(bool): Define se IA está pensando
+   - UpdateStatus(string): Atualiza texto customizado
+   - UpdateWithDifficulty(string, int): Atualiza com dificuldade
+   - SetAIInfo(bool, string, int): Atualiza tudo de uma vez
+
+==============================================
+INTEGRAÇÃO COM SISTEMA EXISTENTE
+==============================================
+
+1. ChessAI.cs
+   ----------
+   Método MakeAIMove() modificado:
+   
+   ANTES:
+   ```csharp
+   public void MakeAIMove()
+   {
+       if (!isAIEnabled) return;
+       
+       stopwatch.Restart();
+       nodesEvaluated = 0;
+       
+       ChessMove bestMove = FindBestMove();
+       // ... resto do código
+   }
+   ```
+   
+   DEPOIS:
+   ```csharp
+   public void MakeAIMove()
+   {
+       if (!isAIEnabled) return;
+       
+       // NOVO: Mostra painel e define status "Pensando"
+       if (AIInfoPanel.Instance != null)
+       {
+           AIInfoPanel.Instance.ShowPanel();
+           string difficulty = GetDifficultyName();
+           AIInfoPanel.Instance.SetAIInfo(true, difficulty, searchDepth);
+       }
+       
+       stopwatch.Restart();
+       nodesEvaluated = 0;
+       
+       ChessMove bestMove = FindBestMove();
+       // ... executa jogada
+       
+       // NOVO: Atualiza status para "Aguardando"
+       if (AIInfoPanel.Instance != null)
+       {
+           string difficulty = GetDifficultyName();
+           AIInfoPanel.Instance.SetAIInfo(false, difficulty, searchDepth);
+       }
+   }
+   ```
+   
+   Método GetDifficultyName() adicionado:
+   ```csharp
+   private string GetDifficultyName()
+   {
+       if (searchDepth <= 2) return "FÁCIL";
+       if (searchDepth <= 4) return "MÉDIO";
+       if (searchDepth <= 6) return "DIFÍCIL";
+       return "EXPERT";
+   }
+   ```
+
+2. ModernMenuUI.cs
+   ----------------
+   Método OnPlayClicked() modificado:
+   
+   ANTES:
+   ```csharp
+   private void OnPlayClicked()
+   {
+       if (GameStateManager.Instance != null)
+       {
+           GameStateManager.Instance.StartGame(aiEnabled, aiPlaysWhite, aiDepth);
+       }
+   }
+   ```
+   
+   DEPOIS:
+   ```csharp
+   private void OnPlayClicked()
+   {
+       if (GameStateManager.Instance != null)
+       {
+           GameStateManager.Instance.StartGame(aiEnabled, aiPlaysWhite, aiDepth);
+           
+           // NOVO: Mostra painel se IA estiver ativada
+           if (aiEnabled && AIInfoPanel.Instance != null)
+           {
+               AIInfoPanel.Instance.ShowPanel();
+               string difficulty = GetDifficultyName(aiDepth);
+               AIInfoPanel.Instance.UpdateWithDifficulty(difficulty, aiDepth);
+           }
+       }
+   }
+   ```
+
+3. GameStateManager.cs
+   --------------------
+   Método ReturnToMainMenu() modificado:
+   
+   ANTES:
+   ```csharp
+   public void ReturnToMainMenu()
+   {
+       if (BoardManager.Instance != null)
+       {
+           BoardManager.Instance.ClearBoard();
+       }
+       SetState(GameState.MainMenu);
+   }
+   ```
+   
+   DEPOIS:
+   ```csharp
+   public void ReturnToMainMenu()
+   {
+       if (BoardManager.Instance != null)
+       {
+           BoardManager.Instance.ClearBoard();
+       }
+       
+       // NOVO: Oculta painel ao voltar ao menu
+       if (AIInfoPanel.Instance != null)
+       {
+           AIInfoPanel.Instance.HidePanel();
+       }
+       
+       SetState(GameState.MainMenu);
+   }
+   ```
+
+4. AIController.cs
+   ----------------
+   Método OnGUI() modificado:
+   
+   ANTES:
+   ```csharp
+   private void OnGUI()
+   {
+       if (chessAI == null) return;
+       if (GameStateManager.Instance != null && GameStateManager.Instance.CurrentState != GameState.Playing) return;
+
+       float margin = 10f;
+       float width = 300f;
+       float height = 25f;
+       float yPos = margin;  // CANTO SUPERIOR
+
+       GUI.Box(new Rect(margin, yPos, width, 150), "Controles da IA");
+       // ... resto do código
+   }
+   ```
+   
+   DEPOIS:
+   ```csharp
+   private void OnGUI()
+   {
+       if (chessAI == null) return;
+       if (GameStateManager.Instance != null && GameStateManager.Instance.CurrentState != GameState.Playing) return;
+
+       // NOVO: Oculta em partidas multiplayer
+       if (Unity.Netcode.NetworkManager.Singleton != null && Unity.Netcode.NetworkManager.Singleton.IsClient)
+           return;
+
+       float margin = 10f;
+       float width = 300f;
+       float height = 25f;
+       float boxHeight = 150f;
+       float yPos = Screen.height - boxHeight - margin;  // CANTO INFERIOR
+
+       GUI.Box(new Rect(margin, yPos, width, boxHeight), "Controles da IA");
+       // ... resto do código
+   }
+   ```
+   
+   Using adicionado no topo do arquivo:
+   ```csharp
+   using UnityEngine;
+   using Unity.Netcode;  // NOVO
+   ```
+
+==============================================
+NÍVEIS DE DIFICULDADE
+==============================================
+
+Profundidade → Dificuldade:
+- 1-2 jogadas → FÁCIL
+- 3-4 jogadas → MÉDIO
+- 5-6 jogadas → DIFÍCIL
+- 7+ jogadas → EXPERT
+
+==============================================
+FUNCIONAMENTO
+==============================================
+
+FLUXO NORMAL:
+
+1. Jogador clica em "JOGAR" com IA ativada
+   → Painel aparece na parte inferior
+   → Texto: "🤖 IA: MÉDIO | Profundidade: 4"
+
+2. Jogador faz uma jogada
+   → BoardManager detecta turno da IA
+   → Chama ChessAI.MakeAIMove()
+   → Painel atualiza: "🤖 IA: PENSANDO... | Dificuldade: MÉDIO | Profundidade: 4"
+
+3. IA calcula melhor jogada (algoritmo Minimax)
+   → Pode levar alguns segundos dependendo da profundidade
+   → Durante esse tempo, o texto "PENSANDO..." fica visível
+
+4. IA executa jogada
+   → Painel atualiza: "🤖 IA: Aguardando jogada | Dificuldade: MÉDIO | Profundidade: 4"
+
+5. Jogo termina ou jogador volta ao menu
+   → Painel desaparece automaticamente
+
+==============================================
+ESTADO DO PAINEL
+==============================================
+
+VISÍVEL:
+- Durante partidas contra IA (singleplayer com IA ativada)
+- Mostra status em tempo real
+
+OCULTO:
+- No menu principal
+- Durante partidas multiplayer
+- Durante partidas sem IA
+
+SEMPRE DESATIVADO POR PADRÃO:
+- O painel inicia como activeSelf = false na cena
+- Só é ativado quando necessário
+
+==============================================
+REFERÊNCIAS NO EDITOR
+==============================================
+
+GameObject: /ChessUI
+Componente: AIInfoPanel
+
+Propriedades configuradas:
+- Panel Root: /ChessUI/AIInfoPanel
+- Status Text: /ChessUI/AIInfoPanel/AIStatusText
+- Thinking Text: "🤖 IA PENSANDO..."
+- Idle Text: "🤖 IA: Aguardando jogada"
+
+==============================================
+TESTES RECOMENDADOS
+==============================================
+
+1. INICIAR JOGO COM IA
+   ✓ Menu → Configurações → Ativar IA → Voltar → Jogar
+   ✓ Painel deve aparecer na parte inferior
+   ✓ Texto deve mostrar dificuldade configurada
+
+2. VER IA PENSAR
+   ✓ Fazer uma jogada
+   ✓ Painel deve mostrar "PENSANDO..."
+   ✓ Após alguns segundos, deve mudar para "Aguardando"
+
+3. AJUSTAR DIFICULDADE
+   ✓ Menu → Configurações → Slider de dificuldade
+   ✓ Iniciar jogo
+   ✓ Painel deve mostrar dificuldade correta
+
+4. VOLTAR AO MENU
+   ✓ Durante jogo com IA, pressionar ESC → Menu Principal
+   ✓ Painel deve desaparecer
+
+5. JOGO SEM IA
+   ✓ Menu → Configurações → Desativar IA → Jogar
+   ✓ Painel NÃO deve aparecer
+
+6. MULTIPLAYER
+   ✓ Menu → Multiplayer → Host Game
+   ✓ Painel NÃO deve aparecer
+
+==============================================
+ARQUIVOS MODIFICADOS
+==============================================
+
+NOVOS ARQUIVOS:
+1. /Assets/Scripts/AIInfoPanel.cs - Script de controle
+
+ARQUIVOS MODIFICADOS:
+1. /Assets/Scripts/ChessAI.cs
+   - Método MakeAIMove(): Integração com painel
+   - Método GetDifficultyName(): Novo
+
+2. /Assets/Scripts/ModernMenuUI.cs
+   - Método OnPlayClicked(): Mostra painel ao iniciar
+
+3. /Assets/Scripts/GameStateManager.cs
+   - Método ReturnToMainMenu(): Oculta painel ao voltar
+
+4. /Assets/Scripts/AIController.cs
+   - Método OnGUI(): Movido para parte inferior da tela
+   - Método OnGUI(): Adicionada verificação para ocultar no multiplayer
+   - Using adicionado: Unity.Netcode
+
+CENA MODIFICADA:
+1. /Assets/Scenes/main_scene.unity
+   - Adicionado GameObject AIInfoPanel em ChessUI
+   - Adicionado componente AIInfoPanel ao ChessUI
+
+==============================================
+NOTAS TÉCNICAS
+==============================================
+
+DOIS PAINÉIS DE IA NO JOGO:
+
+1. PAINEL OnGUI (AIController.cs)
+   - Renderizado com sistema OnGUI do Unity
+   - Localização: Canto INFERIOR ESQUERDO
+   - Conteúdo: Controles de teclado e status da IA
+   - Visibilidade: Apenas em partidas LOCAIS contra IA
+   - Oculto: Durante multiplayer (verifica NetworkManager)
+   - Propósito: DEBUG e controle rápido durante desenvolvimento
+
+2. PAINEL UI MODERNO (AIInfoPanel)
+   - Renderizado com Unity UI (Canvas)
+   - Localização: Centro INFERIOR (barra horizontal)
+   - Conteúdo: Status da IA e informações da partida
+   - Visibilidade: Durante partidas contra IA
+   - Estilo: Moderno, integrado ao design do jogo
+   - Propósito: Feedback visual para o jogador
+
+OBSERVAÇÕES:
+- Singleton pattern: Apenas uma instância do AIInfoPanel existe
+- Verificações null: Todos os métodos verificam se Instance != null
+- Performance: Nenhum Update loop, apenas chamadas explícitas
+- Thread-safe: Não usa threading, executa na Unity main thread
+- UI responsiva: Usa anchors para se adaptar a diferentes resoluções
+- OnGUI posiciona com pixels absolutos: Screen.height - boxHeight - margin
+
+==============================================
+FIM DO DOCUMENTO
+==============================================

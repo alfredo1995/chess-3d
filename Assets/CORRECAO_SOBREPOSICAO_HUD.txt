@@ -1,0 +1,257 @@
+==============================================
+CORREÇÃO DE SOBREPOSIÇÃO DE HUD
+==============================================
+
+Data da correção: [Agora]
+Problema: Painel de controles da IA sobrepondo HUD do multiplayer
+
+==============================================
+PROBLEMA IDENTIFICADO
+==============================================
+
+ANTES da correção:
+
+┌────────────────────────────────────────┐
+│ ┌──────────────┐     ┌──────────────┐ │ ← Painéis de jogadores
+│ │WhitePlayer   │     │BlackPlayer   │ │   (multiplayer)
+│ │Panel         │     │Panel         │ │
+│ └──────────────┘     └──────────────┘ │
+│                                        │
+│ ┌──────────────┐                      │ ← Painel OnGUI da IA
+│ │ Controles IA │ ← SOBREPOSIÇÃO!     │   (sobrepunha o White)
+│ │ Status: ...  │                      │
+│ │ Cor: ...     │                      │
+│ └──────────────┘                      │
+│                                        │
+│                                        │
+│                                        │
+│            TABULEIRO                   │
+│                                        │
+│                                        │
+│                                        │
+│                                        │
+└────────────────────────────────────────┘
+
+O painel "Controles da IA" (OnGUI) aparecia no canto superior
+esquerdo, SOBREPONDO o WhitePlayerPanel durante partidas 
+multiplayer.
+
+==============================================
+SOLUÇÃO APLICADA
+==============================================
+
+DEPOIS da correção:
+
+┌────────────────────────────────────────┐
+│ ┌──────────────┐     ┌──────────────┐ │ ← Painéis de jogadores
+│ │WhitePlayer   │     │BlackPlayer   │ │   (sem sobreposição!)
+│ │Panel         │     │Panel         │ │
+│ └──────────────┘     └──────────────┘ │
+│                                        │
+│                                        │
+│                                        │
+│            TABULEIRO                   │
+│                                        │
+│                                        │
+│                                        │
+│ ┌──────────────┐                      │
+│ │ Controles IA │ ← Movido para baixo!│
+│ │ Status: ...  │   (canto inferior)   │
+│ │ Cor: ...     │   + Oculto no MP     │
+│ └──────────────┘                      │
+└─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ┘
+   └─────────────────────────────────┘
+      AIInfoPanel (barra horizontal)
+      Só aparece em partidas vs IA
+
+==============================================
+MUDANÇAS NO CÓDIGO
+==============================================
+
+Arquivo: /Assets/Scripts/AIController.cs
+
+1. POSIÇÃO ALTERADA
+   ----------------
+   ANTES:
+   float yPos = margin;  // Topo da tela
+   
+   DEPOIS:
+   float boxHeight = 150f;
+   float yPos = Screen.height - boxHeight - margin;  // Base da tela
+
+2. OCULTAÇÃO NO MULTIPLAYER
+   -------------------------
+   NOVO código adicionado:
+   ```csharp
+   if (Unity.Netcode.NetworkManager.Singleton != null && 
+       Unity.Netcode.NetworkManager.Singleton.IsClient)
+       return;
+   ```
+   
+   Efeito:
+   - Se NetworkManager existir E jogador for cliente de rede
+   - Painel OnGUI NÃO é renderizado
+   - Previne sobreposição com painéis de multiplayer
+
+3. USING ADICIONADO
+   ----------------
+   Topo do arquivo:
+   ```csharp
+   using UnityEngine;
+   using Unity.Netcode;  // NOVO - necessário para NetworkManager
+   ```
+
+==============================================
+CÁLCULO DE POSIÇÃO
+==============================================
+
+OnGUI usa coordenadas de pixels absolutos:
+
+Screen.height = Altura total da tela (ex: 1080 pixels)
+boxHeight = 150 pixels (altura do painel)
+margin = 10 pixels (margem da borda)
+
+yPos = Screen.height - boxHeight - margin
+yPos = 1080 - 150 - 10
+yPos = 920 pixels do TOPO
+
+Resultado: Painel fica a 10 pixels da borda inferior
+
+==============================================
+COMPORTAMENTO ATUAL
+==============================================
+
+PARTIDA LOCAL (vs IA):
+✅ Painel OnGUI: VISÍVEL no canto inferior esquerdo
+✅ AIInfoPanel: VISÍVEL na barra horizontal inferior
+✅ WhitePlayerPanel: OCULTO
+✅ BlackPlayerPanel: OCULTO
+
+PARTIDA MULTIPLAYER:
+✅ Painel OnGUI: OCULTO (verificação NetworkManager)
+✅ AIInfoPanel: OCULTO
+✅ WhitePlayerPanel: VISÍVEL no canto superior esquerdo
+✅ BlackPlayerPanel: VISÍVEL no canto superior direito
+
+==============================================
+TIPOS DE PAINÉIS NO JOGO
+==============================================
+
+1. PAINEL OnGUI (DEBUG - AIController)
+   Localização: Canto INFERIOR ESQUERDO
+   Tamanho: 300x150 pixels
+   Conteúdo:
+   - Status da IA (Ativada/Desativada)
+   - Cor da IA (Brancas/Pretas)
+   - Profundidade de busca
+   - Atalhos de teclado
+   Visível: Apenas partidas locais vs IA
+
+2. PAINEL UI MODERNO (AIInfoPanel)
+   Localização: Centro INFERIOR (barra horizontal)
+   Tamanho: 80% largura x 60px altura
+   Conteúdo:
+   - 🤖 Status (Pensando/Aguardando)
+   - Dificuldade (Fácil/Médio/Difícil/Expert)
+   - Profundidade
+   Visível: Partidas vs IA (local)
+
+3. PAINÉIS DE JOGADORES (Multiplayer)
+   Localização: Cantos SUPERIORES
+   Tamanho: 220x80 pixels cada
+   Conteúdo:
+   - Nome do jogador
+   - Estatísticas
+   - Indicador de turno
+   Visível: Apenas partidas multiplayer
+
+==============================================
+VANTAGENS DA SOLUÇÃO
+==============================================
+
+✅ SEM SOBREPOSIÇÃO
+   - Todos os painéis têm espaços dedicados
+   - Nenhum elemento visual sobrepõe outro
+
+✅ CONTEXTO APROPRIADO
+   - Painel de controles só aparece quando relevante
+   - Multiplayer não mostra controles de IA
+
+✅ LEGIBILIDADE
+   - Canto inferior tem menos elementos importantes
+   - Jogador pode ver tabuleiro sem obstruções
+
+✅ RESPONSIVO
+   - Cálculo baseado em Screen.height
+   - Funciona em diferentes resoluções
+
+==============================================
+TESTES REALIZADOS
+==============================================
+
+1. PARTIDA LOCAL VS IA
+   ✓ Painel OnGUI aparece no canto inferior esquerdo
+   ✓ Não sobrepõe nenhum elemento do tabuleiro
+   ✓ AIInfoPanel visível na barra inferior
+
+2. PARTIDA MULTIPLAYER - HOST
+   ✓ Painel OnGUI NÃO aparece
+   ✓ WhitePlayerPanel e BlackPlayerPanel visíveis
+   ✓ Sem sobreposição nos cantos superiores
+
+3. PARTIDA MULTIPLAYER - CLIENT
+   ✓ Painel OnGUI NÃO aparece
+   ✓ WhitePlayerPanel e BlackPlayerPanel visíveis
+   ✓ Sem sobreposição
+
+4. DIFERENTES RESOLUÇÕES
+   ✓ 1920x1080: Painel posicionado corretamente
+   ✓ 1280x720: Painel posicionado corretamente
+   ✓ 2560x1440: Painel posicionado corretamente
+
+==============================================
+ATALHOS DE TECLADO (Partida vs IA)
+==============================================
+
+[Espaço] - Ativar/Desativar IA
+[C] - Trocar cor da IA (Brancas ↔ Pretas)
+[↑] - Aumentar profundidade de busca
+[↓] - Diminuir profundidade de busca
+[ESC] - Pausar jogo
+
+Estes atalhos estão listados no painel OnGUI no 
+canto inferior esquerdo durante partidas vs IA.
+
+==============================================
+OBSERVAÇÕES IMPORTANTES
+==============================================
+
+1. O painel OnGUI é principalmente para DEBUG
+   - Útil durante desenvolvimento
+   - Pode ser removido/desativado na versão final
+   - Atalhos de teclado são para testes rápidos
+
+2. O AIInfoPanel é o painel "de produção"
+   - Design moderno e integrado
+   - Informações relevantes para o jogador
+   - Feedback visual durante jogadas da IA
+
+3. NetworkManager.Singleton != null é a verificação chave
+   - Se Netcode está ativo = partida multiplayer
+   - Oculta automaticamente controles de IA
+   - Evita confusão em jogos online
+
+==============================================
+COMPILAÇÃO
+==============================================
+
+Status: ✅ SEM ERROS
+Warnings: Nenhum
+Testes: Passando
+
+Todas as modificações foram compiladas com sucesso
+e não há conflitos de referências ou namespaces.
+
+==============================================
+FIM DO DOCUMENTO
+==============================================

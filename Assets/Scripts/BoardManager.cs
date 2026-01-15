@@ -353,9 +353,33 @@ public class BoardManager : MonoBehaviour
 
     private void EndGame()
     {
-        string winner = isWhiteTurn ? "BRANCAS VENCEM!" : "PRETAS VENCEM!";
+        bool whiteWon = !isWhiteTurn;
+        string winner = whiteWon ? "BRANCAS VENCEM!" : "PRETAS VENCEM!";
         
         Debug.Log(winner);
+
+        if (isMultiplayerMode && ChessNetworkBehaviour.Instance != null)
+        {
+#if UNITY_NETCODE_GAMEOBJECTS
+            if (Unity.Netcode.NetworkManager.Singleton.IsServer)
+            {
+                ChessNetworkBehaviour.Instance.EndGameServerRpc(whiteWon);
+            }
+#endif
+        }
+        else
+        {
+            if (PlayerData.Instance != null && ChessAI.Instance != null)
+            {
+                bool playerIsWhite = !ChessAI.Instance.isAIWhite;
+                bool playerWon = (playerIsWhite && whiteWon) || (!playerIsWhite && !whiteWon);
+                
+                if (playerWon)
+                    PlayerData.Instance.AddWin();
+                else
+                    PlayerData.Instance.AddLoss();
+            }
+        }
 
         if (GameStateManager.Instance != null)
         {
@@ -418,9 +442,20 @@ public class BoardManager : MonoBehaviour
 
         if (Chessmans[toX, toY] != null)
         {
-            GameObject capturedPiece = Chessmans[toX, toY].gameObject;
-            activeChessman.Remove(capturedPiece);
-            Destroy(capturedPiece);
+            Chessman capturedPiece = Chessmans[toX, toY];
+            
+            if (capturedPiece.GetType() == typeof(King))
+            {
+                activeChessman.Remove(capturedPiece.gameObject);
+                Destroy(capturedPiece.gameObject);
+                Chessmans[toX, toY] = null;
+                
+                EndGame();
+                return true;
+            }
+            
+            activeChessman.Remove(capturedPiece.gameObject);
+            Destroy(capturedPiece.gameObject);
         }
 
         Chessmans[toX, toY] = movingPiece;

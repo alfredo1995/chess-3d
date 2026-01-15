@@ -22,6 +22,13 @@ public class ChessAI : MonoBehaviour
     {
         if (!isAIEnabled) return;
 
+        if (AIInfoPanel.Instance != null)
+        {
+            AIInfoPanel.Instance.ShowPanel();
+            string difficulty = GetDifficultyName();
+            AIInfoPanel.Instance.SetAIInfo(true, difficulty, searchDepth);
+        }
+
         stopwatch.Restart();
         nodesEvaluated = 0;
 
@@ -38,6 +45,20 @@ public class ChessAI : MonoBehaviour
         {
             Debug.LogWarning("IA não encontrou nenhuma jogada válida!");
         }
+
+        if (AIInfoPanel.Instance != null)
+        {
+            string difficulty = GetDifficultyName();
+            AIInfoPanel.Instance.SetAIInfo(false, difficulty, searchDepth);
+        }
+    }
+
+    private string GetDifficultyName()
+    {
+        if (searchDepth <= 2) return "FÁCIL";
+        if (searchDepth <= 4) return "MÉDIO";
+        if (searchDepth <= 6) return "DIFÍCIL";
+        return "EXPERT";
     }
 
     private ChessMove FindBestMove()

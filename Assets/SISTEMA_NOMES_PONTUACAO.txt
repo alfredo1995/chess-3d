@@ -1,0 +1,223 @@
+═══════════════════════════════════════════════════════════════
+   SISTEMA DE NOMES E PONTUAÇÃO - IMPLEMENTADO! ✅
+═══════════════════════════════════════════════════════════════
+
+## ✅ O QUE FOI IMPLEMENTADO
+
+### 1. Sistema de Dados do Jogador (PlayerData.cs)
+   ✓ Armazena nome do jogador
+   ✓ Salva pontuação (vitórias, derrotas, empates)
+   ✓ Persiste dados usando PlayerPrefs
+   ✓ Limita nome a 15 caracteres
+   ✓ Calcula taxa de vitória
+
+### 2. Sistema de HUD do Jogo (GameHUD.cs)
+   ✓ Mostra nomes dos dois jogadores
+   ✓ Mostra estatísticas de cada jogador
+   ✓ Indica turno atual (verde = jogando, cinza = esperando)
+   ✓ Oculta/mostra durante o jogo
+
+### 3. Sincronização de Rede (ChessNetworkBehaviour.cs)
+   ✓ Sincroniza nomes entre os jogadores
+   ✓ HOST envia seu nome
+   ✓ CLIENT envia seu nome ao conectar
+   ✓ Atualiza HUD quando nomes chegam
+   ✓ Registra vitórias/derrotas ao fim do jogo
+
+### 4. UI no MultiplayerMenuUI
+   ✓ Campo de input para o jogador digitar o nome
+   ✓ Texto mostrando estatísticas atuais
+   ✓ Atualiza em tempo real
+
+### 5. Integração com BoardManager
+   ✓ Registra vitórias/derrotas no modo single player também
+   ✓ Envia resultado para o servidor em multiplayer
+
+═══════════════════════════════════════════════════════════════
+   IMPORTANTE: CONFIGURAÇÃO DA UI NECESSÁRIA
+═══════════════════════════════════════════════════════════════
+
+Você precisa criar manualmente alguns elementos de UI no Unity:
+
+┌─────────────────────────────────────────────────────────────┐
+│  1. ADICIONAR ELEMENTOS AO MULTIPLA YER PANEL                │
+└─────────────────────────────────────────────────────────────┘
+
+No painel /ChessUI/MultiplayerPanel, ANTES dos botões:
+
+a) Campo de Nome:
+   - Criar: InputField (TMP) chamado "PlayerNameInput"
+   - Posição: Logo abaixo do Title
+   - Placeholder: "Digite seu nome..."
+   - Font Size: 20-24
+
+b) Estatísticas:
+   - Criar: TextMeshProUGUI chamado "PlayerStatsText"
+   - Posição: Abaixo do PlayerNameInput
+   - Text: "V: 0 | D: 0 | E: 0..."
+   - Font Size: 16-18
+   - Cor: Amarelo/Dourado
+
+┌─────────────────────────────────────────────────────────────┐
+│  2. CRIAR PAINÉIS DE HUD DURANTE O JOGO                     │
+└─────────────────────────────────────────────────────────────┘
+
+Dentro de /ChessUI, criar:
+
+a) WhitePlayerPanel (canto superior esquerdo):
+   - Background Image (branco semi-transparente)
+   - WhitePlayerNameText: Nome do jogador branco
+   - WhitePlayerStatsText: V:0 | D:0 | E:0
+   - WhitePlayerTurnIndicator: Image pequena (círculo verde/cinza)
+
+b) BlackPlayerPanel (canto superior direito):
+   - Background Image (preto semi-transparente)
+   - BlackPlayerNameText: Nome do jogador preto
+   - BlackPlayerStatsText: V:0 | D:0 | E:0
+   - BlackPlayerTurnIndicator: Image pequena (círculo verde/cinza)
+
+┌─────────────────────────────────────────────────────────────┐
+│  3. CONECTAR REFERÊNCIAS NO INSPECTOR                        │
+└─────────────────────────────────────────────────────────────┘
+
+a) No GameObject "MultiplayerMenuUI" (/ChessUI):
+   ✓ playerNameInput → /ChessUI/MultiplayerPanel/PlayerNameInput
+   ✓ playerStatsText → /ChessUI/MultiplayerPanel/PlayerStatsText
+
+b) No GameObject "GameHUD" (/GameHUD):
+   ✓ whitePlayerPanel → /ChessUI/WhitePlayerPanel
+   ✓ blackPlayerPanel → /ChessUI/BlackPlayerPanel
+   ✓ whitePlayerNameText → /ChessUI/WhitePlayerPanel/WhitePlayerNameText
+   ✓ whitePlayerStatsText → /ChessUI/WhitePlayerPanel/WhitePlayerStatsText
+   ✓ whitePlayerTurnIndicator → /ChessUI/WhitePlayerPanel/TurnIndicator
+   ✓ blackPlayerNameText → /ChessUI/BlackPlayerPanel/BlackPlayerNameText
+   ✓ blackPlayerStatsText → /ChessUI/BlackPlayerPanel/BlackPlayerStatsText
+   ✓ blackPlayerTurnIndicator → /ChessUI/BlackPlayerPanel/TurnIndicator
+   ✓ activeTurnColor → Verde (0.3, 1, 0.3, 1)
+   ✓ inactiveTurnColor → Cinza (0.3, 0.3, 0.3, 1)
+
+═══════════════════════════════════════════════════════════════
+   COMO USAR O SISTEMA
+═══════════════════════════════════════════════════════════════
+
+┌─────────────────────────────────────────────────────────────┐
+│  PASSO 1: Digite seu nome                                    │
+└─────────────────────────────────────────────────────────────┘
+
+1. No menu principal, clique em MULTIPLAYER
+2. Digite seu nome no campo de input (máximo 15 caracteres)
+3. O nome é salvo automaticamente
+4. Veja suas estatísticas logo abaixo:
+   - V: Vitórias
+   - D: Derrotas
+   - E: Empates
+   - Total de jogos
+   - Taxa de vitória (%)
+
+┌─────────────────────────────────────────────────────────────┐
+│  PASSO 2: Conecte e jogue                                    │
+└─────────────────────────────────────────────────────────────┘
+
+1. HOST clica em "HOST GAME"
+2. CLIENT clica em "JOIN GAME"
+3. Durante o jogo, o HUD mostra:
+   - Nome de cada jogador
+   - Estatísticas de cada jogador
+   - Indicador de turno (círculo verde = seu turno)
+
+┌─────────────────────────────────────────────────────────────┐
+│  PASSO 3: Sistema de pontuação automático                   │
+└─────────────────────────────────────────────────────────────┘
+
+✓ Ao vencer: +1 Vitória
+✓ Ao perder: +1 Derrota
+✓ Ao empatar: +1 Empate (ainda não implementado)
+✓ Estatísticas salvam automaticamente
+✓ Persistem entre sessões
+
+═══════════════════════════════════════════════════════════════
+   EXEMPLO VISUAL DO JOGO
+═══════════════════════════════════════════════════════════════
+
+┌─────────────────────────────────────────────────────────────┐
+│  Durante o jogo:                                             │
+│                                                              │
+│  ┌──────────────────┐         ┌──────────────────┐         │
+│  │ ● João           │         │ ○ Maria          │         │
+│  │ V:5 | D:2 | E:1  │         │ V:3 | D:4 | E:1  │         │
+│  └──────────────────┘         └──────────────────┘         │
+│   (Brancas - Jogando)          (Pretas - Aguardando)        │
+│                                                              │
+│                    [Tabuleiro de Xadrez]                     │
+│                                                              │
+└─────────────────────────────────────────────────────────────┘
+
+● = Círculo verde (é seu turno!)
+○ = Círculo cinza (aguardando oponente)
+
+═══════════════════════════════════════════════════════════════
+   RECURSOS ADICIONAIS
+═══════════════════════════════════════════════════════════════
+
+### Resetar Estatísticas
+
+Se quiser resetar suas estatísticas, você pode chamar no código:
+
+```csharp
+PlayerData.Instance.ResetStats();
+```
+
+Ou adicionar um botão no menu de configurações.
+
+### Obter Dados do Jogador
+
+```csharp
+// Nome
+string nome = PlayerData.Instance.PlayerName;
+
+// Estatísticas
+int vitorias = PlayerData.Instance.Wins;
+int derrotas = PlayerData.Instance.Losses;
+int empates = PlayerData.Instance.Draws;
+
+// Taxa de vitória
+float taxaVitoria = PlayerData.Instance.GetWinRate(); // 0-100%
+```
+
+═══════════════════════════════════════════════════════════════
+   PRÓXIMAS MELHORIAS POSSÍVEIS
+═══════════════════════════════════════════════════════════════
+
+1. ⏱️  Timer de partida
+2. 📜 Histórico de jogadas
+3. 💬 Sistema de chat
+4. 🏆 Sistema de ranking/leaderboard
+5. 🎨 Customização de avatar
+6. 📊 Gráficos de desempenho
+7. 🔊 Notificações sonoras de turno
+8. 🤝 Botão de empate por acordo mútuo
+
+═══════════════════════════════════════════════════════════════
+   ARQUIVOS CRIADOS/MODIFICADOS
+═══════════════════════════════════════════════════════════════
+
+NOVOS:
+✓ /Assets/Scripts/PlayerData.cs
+✓ /Assets/Scripts/GameHUD.cs
+
+MODIFICADOS:
+✓ /Assets/Scripts/ChessNetworkBehaviour.cs
+✓ /Assets/Scripts/MultiplayerMenuUI.cs
+✓ /Assets/Scripts/BoardManager.cs
+✓ /Assets/Scripts/GameStateManager.cs
+
+CENA:
+✓ /Assets/Scenes/main_scene.unity
+  - Adicionado GameObject "PlayerData" com script PlayerData
+  - Adicionado GameObject "GameHUD" com script GameHUD
+
+═══════════════════════════════════════════════════════════════
+   STATUS: PRONTO PARA TESTE! 🎉
+═══════════════════════════════════════════════════════════════
+
+Compile o projeto e teste o novo sistema de nomes e pontuação!

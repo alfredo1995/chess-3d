@@ -111,6 +111,13 @@ public class ModernMenuUI : MonoBehaviour
         if (GameStateManager.Instance != null)
         {
             GameStateManager.Instance.StartGame(aiEnabled, aiPlaysWhite, aiDepth);
+            
+            if (aiEnabled && AIInfoPanel.Instance != null)
+            {
+                AIInfoPanel.Instance.ShowPanel();
+                string difficulty = GetDifficultyName(aiDepth);
+                AIInfoPanel.Instance.UpdateWithDifficulty(difficulty, aiDepth);
+            }
         }
     }
 

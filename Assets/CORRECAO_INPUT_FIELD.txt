@@ -1,0 +1,132 @@
+==============================================
+CORREÇÃO DO CAMPO DE INPUT - NOME DO JOGADOR
+==============================================
+
+Data da correção: [Agora]
+Problema: Texto vazando da caixa de input
+
+==============================================
+PROBLEMA IDENTIFICADO
+==============================================
+
+O campo de entrada de nome do jogador (PlayerNameInput) no menu 
+multiplayer estava com o texto e o placeholder vazando para fora 
+da caixa de input. O texto "AIFrEdO" aparecia fora dos limites 
+visuais do campo.
+
+Causa:
+- Text Area não estava configurado para Stretch
+- Text e Placeholder não estavam com overflow configurado
+- Faltava alinhamento vertical centralizado
+- Margens inadequadas nos elementos de texto
+
+==============================================
+CORREÇÕES APLICADAS
+==============================================
+
+1. TEXT AREA (Container de Texto)
+   -------------------------------
+   Alterado para:
+   - Layout: Stretch Horizontal + Stretch Vertical
+   - Anchorado nos 4 cantos do InputField (0,0 a 1,1)
+   - sizeDelta: (0, 0) - preenche completamente o pai
+   - Função: Define área visível para texto
+
+2. TEXT ELEMENT (Texto Digitado)
+   -------------------------------
+   Alterado para:
+   - Layout: Stretch Horizontal + Stretch Vertical
+   - Alinhamento Vertical: Middle (centralizado)
+   - Alinhamento Horizontal: Left (esquerda)
+   - overflowMode: Truncate (corta texto extra)
+   - textWrappingMode: NoWrap (sem quebra de linha)
+   - Margens: (10, 0, 10, 0) - 10px nas laterais
+   - Função: Exibe o texto que o usuário digita
+
+3. PLACEHOLDER ELEMENT (Texto de Dica)
+   ------------------------------------
+   Alterado para:
+   - Layout: Stretch Horizontal + Stretch Vertical
+   - Alinhamento Vertical: Middle (centralizado)
+   - Alinhamento Horizontal: Left (esquerda)
+   - overflowMode: Truncate (corta texto extra)
+   - textWrappingMode: NoWrap (sem quebra de linha)
+   - Margens: (10, 0, 10, 0) - 10px nas laterais
+   - Texto: "Digite seu nome"
+   - Cor: Cinza semi-transparente (0.6, 0.6, 0.6, 0.6)
+   - Função: Mostra dica quando campo está vazio
+
+4. TMP_INPUTFIELD (Componente Principal)
+   ---------------------------------------
+   Configurado com:
+   - textViewport: Referência para Text Area
+   - textComponent: Referência para Text
+   - placeholder: Referência para Placeholder
+   - pointSize: 18 (tamanho da fonte)
+   - characterLimit: 20 (máximo de 20 caracteres)
+
+==============================================
+ESTRUTURA HIERÁRQUICA FINAL
+==============================================
+
+PlayerNameInput (RectTransform + TMP_InputField)
+  └─ Text Area (RectTransform - STRETCH)
+      ├─ Text (TextMeshProUGUI - STRETCH + TRUNCATE)
+      └─ Placeholder (TextMeshProUGUI - STRETCH + TRUNCATE)
+
+==============================================
+RESULTADO
+==============================================
+
+✅ Texto não vaza mais da caixa de input
+✅ Texto centralizado verticalmente
+✅ Placeholder visível quando campo vazio
+✅ Margens de 10px nas laterais para melhor legibilidade
+✅ Limite de 20 caracteres para evitar nomes muito longos
+✅ Texto cortado automaticamente se exceder o espaço
+
+==============================================
+CONFIGURAÇÕES TÉCNICAS
+==============================================
+
+Anchoragem (Anchors):
+- Text Area: Min(0,0) Max(1,1) = Stretch completo
+- Text: Min(0,0) Max(1,1) = Stretch completo
+- Placeholder: Min(0,0) Max(1,1) = Stretch completo
+
+Pivot (Ponto de Rotação):
+- Todos: (0.5, 0.5) = Centro
+
+Size Delta:
+- Todos: (0, 0) = Tamanho determinado pelos anchors
+
+Overflow:
+- Modo: Truncate = Corta texto excedente
+- Wrap: NoWrap = Não quebra linha
+
+Alinhamento:
+- Vertical: Middle = Centralizado
+- Horizontal: Left = Alinhado à esquerda
+
+==============================================
+TESTES RECOMENDADOS
+==============================================
+
+1. Digite um nome curto (ex: "João")
+   ✓ Deve aparecer centralizado verticalmente
+   ✓ Deve ter espaçamento nas laterais
+
+2. Digite um nome longo (ex: "NomeExtremaaaaaaaaaaaaaamente")
+   ✓ Deve ser cortado visualmente após 20 caracteres
+   ✓ Não deve vazar da caixa
+
+3. Clique no campo vazio
+   ✓ Placeholder deve desaparecer ao digitar
+   ✓ Placeholder deve reaparecer se apagar tudo
+
+4. Teste com diferentes resoluções
+   ✓ Campo deve se ajustar ao tamanho do painel
+
+==============================================
+FIM DO DOCUMENTO
+==============================================

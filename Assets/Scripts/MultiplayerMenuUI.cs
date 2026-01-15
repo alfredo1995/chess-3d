@@ -16,15 +16,52 @@ public class MultiplayerMenuUI : MonoBehaviour
     public TextMeshProUGUI statusText;
     public GameObject loadingIndicator;
 
+    [Header("Player Name")]
+    public TMP_InputField playerNameInput;
+    public TextMeshProUGUI playerStatsText;
+
     private void Start()
     {
         SetupButtons();
+        SetupPlayerName();
         
         if (multiplayerPanel != null)
             multiplayerPanel.SetActive(false);
 
         if (loadingIndicator != null)
             loadingIndicator.SetActive(false);
+    }
+
+    private void SetupPlayerName()
+    {
+        if (PlayerData.Instance != null && playerNameInput != null)
+        {
+            playerNameInput.text = PlayerData.Instance.PlayerName;
+            playerNameInput.onValueChanged.AddListener(OnPlayerNameChanged);
+            playerNameInput.characterLimit = 15;
+        }
+
+        UpdatePlayerStats();
+    }
+
+    private void OnPlayerNameChanged(string newName)
+    {
+        if (PlayerData.Instance != null)
+        {
+            PlayerData.Instance.SetPlayerName(newName);
+        }
+    }
+
+    private void UpdatePlayerStats()
+    {
+        if (PlayerData.Instance != null && playerStatsText != null)
+        {
+            int total = PlayerData.Instance.GetTotalGames();
+            float winRate = PlayerData.Instance.GetWinRate();
+            
+            playerStatsText.text = $"{PlayerData.Instance.GetStatsString()}\n" +
+                                  $"Total: {total} | Taxa: {winRate:F1}%";
+        }
     }
 
     private void SetupButtons()
@@ -54,6 +91,7 @@ public class MultiplayerMenuUI : MonoBehaviour
         if (multiplayerPanel != null)
             multiplayerPanel.SetActive(true);
         
+        UpdatePlayerStats();
         UpdateStatus("Escolha uma opção");
     }
 

@@ -1,4 +1,5 @@
 using UnityEngine;
+using Unity.Netcode;
 
 public class AIController : MonoBehaviour
 {
@@ -115,12 +116,16 @@ public class AIController : MonoBehaviour
         if (chessAI == null) return;
         if (GameStateManager.Instance != null && GameStateManager.Instance.CurrentState != GameState.Playing) return;
 
+        if (Unity.Netcode.NetworkManager.Singleton != null && Unity.Netcode.NetworkManager.Singleton.IsClient)
+            return;
+
         float margin = 10f;
         float width = 300f;
         float height = 25f;
-        float yPos = margin;
+        float boxHeight = 150f;
+        float yPos = Screen.height - boxHeight - margin;
 
-        GUI.Box(new Rect(margin, yPos, width, 150), "Controles da IA");
+        GUI.Box(new Rect(margin, yPos, width, boxHeight), "Controles da IA");
         yPos += 30;
 
         GUI.Label(new Rect(margin + 10, yPos, width - 20, height), 

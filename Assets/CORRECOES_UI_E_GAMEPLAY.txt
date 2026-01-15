@@ -1,0 +1,130 @@
+==============================================
+CORREÇÕES DE UI E GAMEPLAY - XADREZ 3D
+==============================================
+
+Data da correção: [Agora]
+Versão: 1.1
+
+==============================================
+PROBLEMAS CORRIGIDOS
+==============================================
+
+1. SOBREPOSIÇÃO DE TEXTO NO MENU MULTIPLAYER
+   ----------------------------------------
+   PROBLEMA: Os elementos de UI (campo de nome, estatísticas, botões) estavam
+   se sobrepondo no menu multiplayer, tornando a interface ilegível.
+   
+   SOLUÇÃO:
+   - Reposicionados todos os elementos do MultiplayerPanel:
+     * Title: Y = 150
+     * PlayerNameInput: Y = 90 (tamanho 350x45)
+     * PlayerStatsText: Y = 35 (tamanho 350x35)
+     * HostButton: Y = -70
+     * JoinButton: Y = -140
+     * StatusText: Y = -220
+     * BackButton: Y = -290
+   
+   - Cada elemento agora tem espaçamento adequado (≈60-70 pixels entre eles)
+   - Campo de nome reduzido para 350x45 para melhor proporção
+
+2. SOBREPOSIÇÃO DE HUD DURANTE A PARTIDA
+   ----------------------------------------
+   PROBLEMA: Os painéis de informação dos jogadores (WhitePlayerPanel e 
+   BlackPlayerPanel) estavam muito grandes e opacos, atrapalhando a visibilidade
+   do tabuleiro.
+   
+   SOLUÇÃO:
+   - Reduzido tamanho dos painéis: 250x100 → 220x80 pixels
+   - Ajustada transparência:
+     * WhitePlayerPanel: α = 0.15 → 0.08 (quase invisível)
+     * BlackPlayerPanel: α = 0.4 → 0.25 (mais sutil)
+   - Reduzido tamanho das fontes:
+     * Nome do jogador: 20 → 18 pixels
+     * Estatísticas: 14 → 12 pixels
+   - Reduzido tamanho dos indicadores de turno: 20x20 → 15x15 pixels
+   
+   - Os painéis continuam funcionais mas muito menos intrusivos
+
+3. JOGO NÃO TERMINAVA AO CAPTURAR O REI
+   ----------------------------------------
+   PROBLEMA: No modo multiplayer, quando um jogador capturava o Rei do oponente,
+   o jogo não terminava automaticamente.
+   
+   SOLUÇÃO:
+   - Adicionada verificação de captura do Rei no método NetworkMove():
+     ```csharp
+     if (Chessmans[toX, toY] != null)
+     {
+         Chessman capturedPiece = Chessmans[toX, toY];
+         
+         // Nova verificação
+         if (capturedPiece.GetType() == typeof(King))
+         {
+             activeChessman.Remove(capturedPiece.gameObject);
+             Destroy(capturedPiece.gameObject);
+             Chessmans[toX, toY] = null;
+             
+             EndGame();  // Termina o jogo imediatamente
+             return true;
+         }
+         
+         // Continua com captura normal...
+     }
+     ```
+   
+   - Agora quando o Rei é capturado:
+     1. A peça é removida do tabuleiro
+     2. O método EndGame() é chamado imediatamente
+     3. As estatísticas são atualizadas (vitória/derrota)
+     4. O painel de Game Over é exibido
+     5. A partida é finalizada corretamente
+
+==============================================
+ARQUIVOS MODIFICADOS
+==============================================
+
+1. /Assets/Scripts/BoardManager.cs
+   - Método NetworkMove(): Adicionada verificação de captura do Rei
+
+2. /Assets/Scenes/main_scene.unity
+   - MultiplayerPanel: Reposicionados todos os elementos
+   - WhitePlayerPanel: Ajustado tamanho e transparência
+   - BlackPlayerPanel: Ajustado tamanho e transparência
+   - Todos os textos de UI: Ajustado tamanho das fontes
+
+==============================================
+TESTES RECOMENDADOS
+==============================================
+
+1. MENU MULTIPLAYER:
+   ✓ Verificar se todos os elementos são visíveis sem sobreposição
+   ✓ Digitar nome no campo e verificar se aparece corretamente
+   ✓ Verificar se as estatísticas são exibidas corretamente
+
+2. DURANTE A PARTIDA:
+   ✓ Os painéis HUD são visíveis mas discretos
+   ✓ O indicador de turno muda de cor (verde/cinza)
+   ✓ Nomes e estatísticas dos jogadores são exibidos
+
+3. FIM DO JOGO:
+   ✓ Capturar o Rei encerra o jogo imediatamente
+   ✓ Painel de Game Over é exibido
+   ✓ Estatísticas são atualizadas corretamente
+   ✓ Vitória/Derrota registradas no perfil do jogador
+
+==============================================
+NOTAS TÉCNICAS
+==============================================
+
+- A verificação de captura do Rei no NetworkMove() ocorre ANTES de qualquer
+  outra lógica, garantindo que o jogo termine imediatamente
+  
+- Os painéis HUD só aparecem em modo multiplayer (chamada SetupPlayers())
+
+- A transparência dos painéis permite ver o tabuleiro sem obstrução
+
+- Todos os ajustes foram feitos via Bezi Actions para garantir precisão
+
+==============================================
+FIM DO DOCUMENTO
+==============================================
