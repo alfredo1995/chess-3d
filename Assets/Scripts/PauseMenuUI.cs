@@ -8,6 +8,7 @@ public class PauseMenuUI : MonoBehaviour
     private GUIStyle buttonStyle;
     private GUIStyle labelStyle;
     private GUIStyle boxStyle;
+    private GUIStyle toggleStyle;
     private bool stylesInitialized = false;
 
     private void InitializeStyles()
@@ -30,6 +31,12 @@ public class PauseMenuUI : MonoBehaviour
         labelStyle.fontSize = 20;
         labelStyle.alignment = TextAnchor.MiddleLeft;
         labelStyle.normal.textColor = Color.white;
+
+        toggleStyle = new GUIStyle(GUI.skin.toggle);
+        toggleStyle.fontSize = 18;
+        toggleStyle.fontStyle = FontStyle.Bold;
+        toggleStyle.normal.textColor = Color.white;
+        toggleStyle.onNormal.textColor = Color.green;
 
         boxStyle = new GUIStyle(GUI.skin.box);
         boxStyle.normal.background = MakeTex(2, 2, new Color(0f, 0f, 0f, 0.9f));
@@ -88,15 +95,38 @@ public class PauseMenuUI : MonoBehaviour
         }
 
         float toggleY = centerY + 10;
-        GUI.Label(new Rect(buttonX, toggleY, 150, 30), "Áudio:", labelStyle);
+        GUI.Label(new Rect(buttonX, toggleY, 200, 30), "Efeitos Sonoros:", labelStyle);
         bool currentMuteState = AudioManager.Instance != null && AudioManager.Instance.IsMuted();
-        bool newMuteState = GUI.Toggle(new Rect(buttonX + 160, toggleY, 140, 30), !currentMuteState, !currentMuteState ? "Ligado" : "Desligado");
+        bool newMuteState = GUI.Toggle(new Rect(buttonX + 210, toggleY, 90, 30), !currentMuteState, !currentMuteState ? "Ligado" : "Desligado", toggleStyle);
         if (newMuteState != !currentMuteState && AudioManager.Instance != null)
         {
             AudioManager.Instance.SetMute(!newMuteState);
         }
 
-        if (GUI.Button(new Rect(buttonX, centerY + 60, buttonWidth, buttonHeight), "REINICIAR PARTIDA", buttonStyle))
+        float toggleMusicY = centerY + 40;
+        GUI.Label(new Rect(buttonX, toggleMusicY, 200, 30), "Música:", labelStyle);
+        bool currentMusicMuteState = AudioManager.Instance != null && AudioManager.Instance.IsMusicMuted();
+        bool newMusicMuteState = GUI.Toggle(new Rect(buttonX + 210, toggleMusicY, 90, 30), !currentMusicMuteState, !currentMusicMuteState ? "Ligada" : "Desligada", toggleStyle);
+        if (newMusicMuteState != !currentMusicMuteState && AudioManager.Instance != null)
+        {
+            AudioManager.Instance.SetMusicMute(!newMusicMuteState);
+        }
+
+        if (AudioManager.Instance != null)
+        {
+            float volumeY = centerY + 70;
+            int volumePercent = Mathf.RoundToInt(AudioManager.Instance.GetMusicVolume() * 100);
+            GUI.Label(new Rect(buttonX, volumeY - 20, buttonWidth, 20), $"Volume: {volumePercent}%", labelStyle);
+            
+            float currentVolume = AudioManager.Instance.GetMusicVolume();
+            float newVolume = GUI.HorizontalSlider(new Rect(buttonX, volumeY, buttonWidth, 20), currentVolume, 0f, 1f);
+            if (!Mathf.Approximately(newVolume, currentVolume))
+            {
+                AudioManager.Instance.SetMusicVolume(newVolume);
+            }
+        }
+
+        if (GUI.Button(new Rect(buttonX, centerY + 120, buttonWidth, buttonHeight), "REINICIAR PARTIDA", buttonStyle))
         {
             TogglePause();
             if (ChessAI.Instance != null)
@@ -113,13 +143,13 @@ public class PauseMenuUI : MonoBehaviour
             }
         }
 
-        if (GUI.Button(new Rect(buttonX, centerY + 140, buttonWidth, buttonHeight), "MENU PRINCIPAL", buttonStyle))
+        if (GUI.Button(new Rect(buttonX, centerY + 200, buttonWidth, buttonHeight), "MENU PRINCIPAL", buttonStyle))
         {
             TogglePause();
             GameStateManager.Instance.ReturnToMainMenu();
         }
 
-        if (GUI.Button(new Rect(buttonX, centerY + 220, buttonWidth, buttonHeight), "SAIR", buttonStyle))
+        if (GUI.Button(new Rect(buttonX, centerY + 280, buttonWidth, buttonHeight), "SAIR", buttonStyle))
         {
             GameStateManager.Instance.QuitGame();
         }

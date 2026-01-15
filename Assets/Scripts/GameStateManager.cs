@@ -27,6 +27,16 @@ public class GameStateManager : MonoBehaviour
         }
     }
 
+    private void Start()
+    {
+        Debug.Log($"GameStateManager Start - Estado Atual: {CurrentState}");
+        if (CurrentState == GameState.MainMenu && AudioManager.Instance != null)
+        {
+            Debug.Log("Iniciando música do menu pelo GameStateManager");
+            AudioManager.Instance.PlayMenuMusic();
+        }
+    }
+
     public void SetState(GameState newState)
     {
         CurrentState = newState;
@@ -39,6 +49,10 @@ public class GameStateManager : MonoBehaviour
                 {
                     BoardManager.Instance.enabled = false;
                 }
+                if (AudioManager.Instance != null)
+                {
+                    AudioManager.Instance.PlayMenuMusic();
+                }
                 break;
 
             case GameState.Playing:
@@ -46,6 +60,10 @@ public class GameStateManager : MonoBehaviour
                 if (BoardManager.Instance != null)
                 {
                     BoardManager.Instance.enabled = true;
+                }
+                if (AudioManager.Instance != null)
+                {
+                    AudioManager.Instance.StopMusic();
                 }
                 break;
 

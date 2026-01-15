@@ -4,18 +4,26 @@ public class AudioManager : MonoBehaviour
 {
     public static AudioManager Instance { get; private set; }
 
-    [Header("Audio Clips")]
+    [Header("Sound Effects")]
     public AudioClip moveSound;
     public AudioClip captureSound;
     public AudioClip selectSound;
 
-    [Header("Audio Source")]
-    private AudioSource audioSource;
+    [Header("Background Music")]
+    public AudioClip menuMusic;
+
+    [Header("Audio Sources")]
+    private AudioSource sfxSource;
+    private AudioSource musicSource;
 
     [Header("Settings")]
-    private bool isMuted = false;
+    private bool isSfxMuted = false;
+    private bool isMusicMuted = false;
+    private float musicVolume = 0.7f;
 
-    private const string MUTE_PREF_KEY = "AudioMuted";
+    private const string SFX_MUTE_PREF_KEY = "SfxMuted";
+    private const string MUSIC_MUTE_PREF_KEY = "MusicMuted";
+    private const string MUSIC_VOLUME_PREF_KEY = "MusicVolume";
 
     private void Awake()
     {
@@ -30,82 +38,164 @@ public class AudioManager : MonoBehaviour
             return;
         }
 
-        audioSource = gameObject.AddComponent<AudioSource>();
-        audioSource.playOnAwake = false;
-        audioSource.spatialBlend = 0f;
+        sfxSource = gameObject.AddComponent<AudioSource>();
+        sfxSource.playOnAwake = false;
+        sfxSource.spatialBlend = 0f;
 
-        LoadMutePreference();
+        musicSource = gameObject.AddComponent<AudioSource>();
+        musicSource.playOnAwake = false;
+        musicSource.spatialBlend = 0f;
+        musicSource.loop = true;
+
+        LoadMutePreferences();
     }
 
-    private void LoadMutePreference()
+    private void Start()
     {
-        isMuted = PlayerPrefs.GetInt(MUTE_PREF_KEY, 0) == 1;
+        Debug.Log($"AudioManager Start - Estado: {(GameStateManager.Instance != null ? GameStateManager.Instance.CurrentState.ToString() : "GameStateManager null")}");
+        if (GameStateManager.Instance != null && GameStateManager.Instance.CurrentState == GameState.MainMenu)
+        {
+            PlayMenuMusic();
+        }
+    }
+
+    private void LoadMutePreferences()
+    {
+        isSfxMuted = PlayerPrefs.GetInt(SFX_MUTE_PREF_KEY, 0) == 1;
+        isMusicMuted = PlayerPrefs.GetInt(MUSIC_MUTE_PREF_KEY, 0) == 1;
+        musicVolume = PlayerPrefs.GetFloat(MUSIC_VOLUME_PREF_KEY, 0.7f);
         UpdateAudioState();
     }
 
-    private void SaveMutePreference()
+    private void SaveMutePreferences()
     {
-        PlayerPrefs.SetInt(MUTE_PREF_KEY, isMuted ? 1 : 0);
+        PlayerPrefs.SetInt(SFX_MUTE_PREF_KEY, isSfxMuted ? 1 : 0);
+        PlayerPrefs.SetInt(MUSIC_MUTE_PREF_KEY, isMusicMuted ? 1 : 0);
+        PlayerPrefs.SetFloat(MUSIC_VOLUME_PREF_KEY, musicVolume);
         PlayerPrefs.Save();
     }
 
     public void ToggleMute()
     {
-        isMuted = !isMuted;
+        isSfxMuted = !isSfxMuted;
         UpdateAudioState();
-        SaveMutePreference();
-        Debug.Log($"Audio {(isMuted ? "Desligado" : "Ligado")}");
+        SaveMutePreferences();
+        Debug.Log($"Efeitos Sonoros {(isSfxMuted ? "Desligado" : "Ligado")}");
+    }
+
+    public void ToggleMusicMute()
+    {
+        isMusicMuted = !isMusicMuted;
+        UpdateAudioState();
+        SaveMutePreferences();
+        Debug.Log($"Música {(isMusicMuted ? "Desligada" : "Ligada")}");
     }
 
     public bool IsMuted()
     {
-        return isMuted;
+        return isSfxMuted;
+    }
+
+    public bool IsMusicMuted()
+    {
+        return isMusicMuted;
     }
 
     public void SetMute(bool mute)
     {
-        isMuted = mute;
+        isSfxMuted = mute;
         UpdateAudioState();
-        SaveMutePreference();
+        SaveMutePreferences();
+    }
+
+    public void SetMusicMute(bool mute)
+    {
+        isMusicMuted = mute;
+        UpdateAudioState();
+        SaveMutePreferences();
+    }
+
+    public float GetMusicVolume()
+    {
+        return musicVolume;
+    }
+
+    public void SetMusicVolume(float volume)
+    {
+        musicVolume = Mathf.Clamp01(volume);
+        UpdateAudioState();
+        SaveMutePreferences();
     }
 
     private void UpdateAudioState()
     {
-        if (audioSource != null)
+        if (sfxSource != null)
         {
-            audioSource.mute = isMuted;
+            sfxSource.mute = isSfxMuted;
+        }
+        
+        if (musicSource != null)
+        {
+            musicSource.mute = isMusicMuted;
+            musicSource.volume = musicVolume;
         }
     }
 
     public void PlayMoveSound()
     {
-        if (moveSound != null && !isMuted)
+        if (moveSound != null && !isSfxMuted)
         {
-            audioSource.PlayOneShot(moveSound);
+            sfxSource.PlayOneShot(moveSound);
         }
     }
 
     public void PlayCaptureSound()
     {
-        if (captureSound != null && !isMuted)
+        if (captureSound != null && !isSfxMuted)
         {
-            audioSource.PlayOneShot(captureSound);
+            sfxSource.PlayOneShot(captureSound);
         }
     }
 
     public void PlaySelectSound()
     {
-        if (selectSound != null && !isMuted)
+        if (selectSound != null && !isSfxMuted)
         {
-            audioSource.PlayOneShot(selectSound);
+            sfxSource.PlayOneShot(selectSound);
         }
     }
 
     public void PlaySound(AudioClip clip)
     {
-        if (clip != null && !isMuted)
+        if (clip != null && !isSfxMuted)
         {
-            audioSource.PlayOneShot(clip);
+            sfxSource.PlayOneShot(clip);
+        }
+    }
+
+    public void PlayMenuMusic()
+    {
+        if (menuMusic != null && musicSource != null)
+        {
+            if (!musicSource.isPlaying || musicSource.clip != menuMusic)
+            {
+                musicSource.clip = menuMusic;
+                musicSource.Play();
+                Debug.Log($"Música do menu iniciada: {menuMusic.name}, Muted: {isMusicMuted}");
+            }
+        }
+        else
+        {
+            if (menuMusic == null) Debug.LogWarning("Menu music clip não está atribuído!");
+            if (musicSource == null) Debug.LogWarning("Music source é null!");
+        }
+    }
+
+    public void StopMusic()
+    {
+        if (musicSource != null && musicSource.isPlaying)
+        {
+            musicSource.Stop();
         }
     }
 }

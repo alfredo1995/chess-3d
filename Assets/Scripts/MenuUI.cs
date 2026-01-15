@@ -11,6 +11,7 @@ public class MenuUI : MonoBehaviour
     private GUIStyle labelStyle;
     private GUIStyle boxStyle;
     private GUIStyle instructionsStyle;
+    private GUIStyle toggleStyle;
     private bool stylesInitialized = false;
 
     private void InitializeStyles()
@@ -39,6 +40,12 @@ public class MenuUI : MonoBehaviour
         instructionsStyle.alignment = TextAnchor.MiddleLeft;
         instructionsStyle.normal.textColor = new Color(0.8f, 0.8f, 0.8f);
 
+        toggleStyle = new GUIStyle(GUI.skin.toggle);
+        toggleStyle.fontSize = 18;
+        toggleStyle.fontStyle = FontStyle.Bold;
+        toggleStyle.normal.textColor = Color.white;
+        toggleStyle.onNormal.textColor = Color.green;
+
         boxStyle = new GUIStyle(GUI.skin.box);
         boxStyle.normal.background = MakeTex(2, 2, new Color(0f, 0f, 0f, 0.8f));
 
@@ -51,6 +58,11 @@ public class MenuUI : MonoBehaviour
             return;
 
         InitializeStyles();
+
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.PlayMenuMusic();
+        }
 
         float screenWidth = Screen.width;
         float screenHeight = Screen.height;
@@ -111,15 +123,48 @@ public class MenuUI : MonoBehaviour
 
         GUILayout.Space(20);
 
+        GUILayout.Label("ÁUDIO", labelStyle);
+        GUILayout.Space(10);
+
         GUILayout.BeginHorizontal();
-        GUILayout.Label("Áudio:", labelStyle, GUILayout.Width(200));
+        GUILayout.Label("Efeitos Sonoros:", labelStyle, GUILayout.Width(200));
         bool currentMuteState = AudioManager.Instance != null && AudioManager.Instance.IsMuted();
-        bool newMuteState = GUILayout.Toggle(!currentMuteState, !currentMuteState ? "Ligado" : "Desligado", GUILayout.Width(100));
+        bool newMuteState = GUILayout.Toggle(!currentMuteState, !currentMuteState ? "Ligado" : "Desligado", toggleStyle, GUILayout.Width(100));
         if (newMuteState != !currentMuteState && AudioManager.Instance != null)
         {
             AudioManager.Instance.SetMute(!newMuteState);
         }
         GUILayout.EndHorizontal();
+
+        GUILayout.Space(10);
+
+        GUILayout.BeginHorizontal();
+        GUILayout.Label("Música:", labelStyle, GUILayout.Width(200));
+        bool currentMusicMuteState = AudioManager.Instance != null && AudioManager.Instance.IsMusicMuted();
+        bool newMusicMuteState = GUILayout.Toggle(!currentMusicMuteState, !currentMusicMuteState ? "Ligada" : "Desligada", toggleStyle, GUILayout.Width(100));
+        if (newMusicMuteState != !currentMusicMuteState && AudioManager.Instance != null)
+        {
+            AudioManager.Instance.SetMusicMute(!newMusicMuteState);
+        }
+        GUILayout.EndHorizontal();
+
+        GUILayout.Space(10);
+
+        if (AudioManager.Instance != null)
+        {
+            GUILayout.BeginHorizontal();
+            GUILayout.Label($"Volume da Música: {Mathf.RoundToInt(AudioManager.Instance.GetMusicVolume() * 100)}%", labelStyle, GUILayout.Width(menuWidth - 20));
+            GUILayout.EndHorizontal();
+
+            GUILayout.BeginHorizontal();
+            float currentVolume = AudioManager.Instance.GetMusicVolume();
+            float newVolume = GUILayout.HorizontalSlider(currentVolume, 0f, 1f, GUILayout.Width(menuWidth - 20));
+            if (!Mathf.Approximately(newVolume, currentVolume))
+            {
+                AudioManager.Instance.SetMusicVolume(newVolume);
+            }
+            GUILayout.EndHorizontal();
+        }
 
         GUILayout.Space(30);
 

@@ -22,6 +22,12 @@ public class ModernMenuUI : MonoBehaviour
     public TextMeshProUGUI aiColorText;
     public Button backButton;
 
+    [Header("Audio Settings")]
+    public Toggle sfxToggle;
+    public Toggle musicToggle;
+    public Slider musicVolumeSlider;
+    public TextMeshProUGUI musicVolumeText;
+
     private bool aiEnabled = true;
     private bool aiPlaysWhite = false;
     private int aiDepth = 4;
@@ -30,7 +36,14 @@ public class ModernMenuUI : MonoBehaviour
     {
         SetupButtons();
         SetupSettings();
+        SetupAudioControls();
         ShowMainMenu();
+
+        if (AudioManager.Instance != null && GameStateManager.Instance != null && 
+            GameStateManager.Instance.CurrentState == GameState.MainMenu)
+        {
+            AudioManager.Instance.PlayMenuMusic();
+        }
     }
 
     private void Update()
@@ -91,6 +104,32 @@ public class ModernMenuUI : MonoBehaviour
             difficultySlider.value = aiDepth;
             difficultySlider.onValueChanged.AddListener(OnDifficultyChanged);
             UpdateDifficultyText();
+        }
+    }
+
+    private void SetupAudioControls()
+    {
+        if (AudioManager.Instance == null) return;
+
+        if (sfxToggle != null)
+        {
+            sfxToggle.isOn = !AudioManager.Instance.IsMuted();
+            sfxToggle.onValueChanged.AddListener(OnSFXToggleChanged);
+        }
+
+        if (musicToggle != null)
+        {
+            musicToggle.isOn = !AudioManager.Instance.IsMusicMuted();
+            musicToggle.onValueChanged.AddListener(OnMusicToggleChanged);
+        }
+
+        if (musicVolumeSlider != null)
+        {
+            musicVolumeSlider.minValue = 0f;
+            musicVolumeSlider.maxValue = 1f;
+            musicVolumeSlider.value = AudioManager.Instance.GetMusicVolume();
+            musicVolumeSlider.onValueChanged.AddListener(OnMusicVolumeChanged);
+            UpdateMusicVolumeText();
         }
     }
 
@@ -182,6 +221,40 @@ public class ModernMenuUI : MonoBehaviour
         {
             string difficulty = GetDifficultyName(aiDepth);
             difficultyText.text = $"{difficulty} (Profundidade: {aiDepth})";
+        }
+    }
+
+    private void OnSFXToggleChanged(bool value)
+    {
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.SetMute(!value);
+        }
+    }
+
+    private void OnMusicToggleChanged(bool value)
+    {
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.SetMusicMute(!value);
+        }
+    }
+
+    private void OnMusicVolumeChanged(float value)
+    {
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.SetMusicVolume(value);
+            UpdateMusicVolumeText();
+        }
+    }
+
+    private void UpdateMusicVolumeText()
+    {
+        if (musicVolumeText != null && AudioManager.Instance != null)
+        {
+            int volumePercent = Mathf.RoundToInt(AudioManager.Instance.GetMusicVolume() * 100);
+            musicVolumeText.text = $"{volumePercent}%";
         }
     }
 
