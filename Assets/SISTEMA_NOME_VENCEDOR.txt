@@ -1,0 +1,435 @@
+==============================================
+SISTEMA DE EXIBIÇÃO DO NOME DO VENCEDOR
+==============================================
+
+Data da implementação: [Agora]
+
+==============================================
+PROBLEMA ANTERIOR
+==============================================
+
+Quando o jogo terminava, aparecia sempre:
+- "BRANCAS VENCEM!" ou "PRETAS VENCEM!"
+
+Independente de:
+- Quem fosse o jogador
+- Se fosse contra a IA
+- Se fosse multiplayer
+
+==============================================
+SOLUÇÃO IMPLEMENTADA
+==============================================
+
+Agora o jogo mostra o NOME do jogador que venceu:
+
+MODO SINGLE PLAYER (vs IA):
+- "João VENCE!" (se o jogador vencer)
+- "IA VENCE!" (se a IA vencer)
+
+MODO MULTIPLAYER:
+- "João VENCE!" (nome do jogador brancas)
+- "Maria VENCE!" (nome do jogador pretas)
+
+MODO LOCAL (sem IA):
+- "Brancas VENCE!" (fallback)
+- "Pretas VENCE!" (fallback)
+
+==============================================
+ARQUIVOS MODIFICADOS
+==============================================
+
+1. /Assets/Scripts/BoardManager.cs
+   --------------------------------
+   - Método EndGame(): Adicionado cálculo do nome do vencedor
+   - Novo método GetWinnerName(): Determina o nome baseado no modo de jogo
+   - Mensagem formatada: "{Nome} VENCE!"
+
+2. /Assets/Scripts/ChessNetworkBehaviour.cs
+   -----------------------------------------
+   - Método EndGameClientRpc(): Atualizado para mostrar nome em multiplayer
+   - Usa WhitePlayerName e BlackPlayerName das NetworkVariables
+   - Chama GameStateManager.EndGame() com mensagem formatada
+
+==============================================
+LÓGICA DE DETERMINAÇÃO DO VENCEDOR
+==============================================
+
+O método GetWinnerName(bool whiteWon) decide:
+
+1. SE FOR MODO MULTIPLAYER:
+   -------------------------
+   if (isMultiplayerMode && ChessNetworkBehaviour.Instance != null)
+   {
+       return whiteWon ? 
+           ChessNetworkBehaviour.Instance.WhitePlayerName : 
+           ChessNetworkBehaviour.Instance.BlackPlayerName;
+   }
+   
+   Usa os nomes armazenados em NetworkVariables:
+   - whitePlayerName
+   - blackPlayerName
+
+2. SE FOR MODO SINGLE PLAYER (vs IA):
+   -----------------------------------
+   else if (ChessAI.Instance != null)
+   {
+       bool aiIsWhite = ChessAI.Instance.isAIWhite;
+       bool aiWon = (aiIsWhite && whiteWon) || (!aiIsWhite && !whiteWon);
+       
+       if (aiWon)
+           return "IA";
+       else
+           return PlayerData.Instance.PlayerName;
+   }
+   
+   Verifica:
+   - Se a IA está jogando com brancas ou pretas
+   - Se a IA venceu ou o jogador venceu
+   - Retorna "IA" ou o nome do jogador
+
+3. FALLBACK (modo local sem IA):
+   ------------------------------
+   else
+   {
+       return whiteWon ? "Brancas" : "Pretas";
+   }
+   
+   Usado apenas se não houver IA nem multiplayer
+
+==============================================
+FLUXO DE EXECUÇÃO
+==============================================
+
+SINGLE PLAYER:
+--------------
+1. Checkmate detectado no BoardManager
+2. EndGame() chamado
+3. GetWinnerName() determina vencedor:
+   - ChessAI.Instance existe?
+   - isAIWhite == true/false?
+   - Quem venceu: IA ou Jogador?
+4. Formata mensagem: "{Nome} VENCE!"
+5. Chama GameStateManager.EndGame(mensagem)
+6. ModernGameOverUI mostra a mensagem
+
+MULTIPLAYER:
+------------
+1. Checkmate detectado no BoardManager
+2. EndGameServerRpc() chamado no servidor
+3. EndGameClientRpc() enviado para todos os clientes
+4. Cada cliente:
+   - Determina quem venceu (whiteWon?)
+   - Pega nome do WhitePlayerName ou BlackPlayerName
+   - Formata mensagem: "{Nome} VENCE!"
+   - Chama GameStateManager.EndGame(mensagem)
+   - ModernGameOverUI mostra a mensagem
+   - Atualiza estatísticas (Win/Loss)
+
+==============================================
+ESTRUTURA DE DADOS
+==============================================
+
+SINGLE PLAYER:
+--------------
+PlayerData.Instance.PlayerName
+- String armazenada em PlayerPrefs
+- Padrão: "Jogador"
+- Máximo 15 caracteres
+- Definido no menu principal
+
+MULTIPLAYER:
+------------
+ChessNetworkBehaviour:
+- whitePlayerName: NetworkVariable<FixedString64Bytes>
+- blackPlayerName: NetworkVariable<FixedString64Bytes>
+- Sincronizados automaticamente pela rede
+- Server tem autoridade de escrita
+
+IA:
+---
+Hardcoded: "IA"
+- Sempre retorna "IA" quando a IA vence
+- Simples e direto ao ponto
+
+==============================================
+EXEMPLOS DE MENSAGENS
+==============================================
+
+JOGADOR "João" vs IA:
+- João vence: "João VENCE!"
+- IA vence: "IA VENCE!"
+
+MULTIPLAYER "João" vs "Maria":
+- João (brancas) vence: "João VENCE!"
+- Maria (pretas) vence: "Maria VENCE!"
+
+MODO LOCAL (sem nomes):
+- Brancas vencem: "Brancas VENCE!"
+- Pretas vencem: "Pretas VENCE!"
+
+==============================================
+COMPARAÇÃO ANTES/DEPOIS
+==============================================
+
+ANTES:
+------
+Tela de Game Over:
+┌──────────────────────┐
+│   FIM DE JOGO        │
+│                      │
+│  BRANCAS VENCEM!     │ ← Genérico
+│                      │
+│  [NOVAMENTE]         │
+│  [MENU PRINCIPAL]    │
+│  [SAIR]              │
+└──────────────────────┘
+
+DEPOIS:
+-------
+Tela de Game Over (vs IA):
+┌──────────────────────┐
+│   FIM DE JOGO        │
+│                      │
+│   João VENCE!        │ ← Nome do jogador!
+│                      │
+│  [NOVAMENTE]         │
+│  [MENU PRINCIPAL]    │
+│  [SAIR]              │
+└──────────────────────┘
+
+Tela de Game Over (Multiplayer):
+┌──────────────────────┐
+│   FIM DE JOGO        │
+│                      │
+│   Maria VENCE!       │ ← Nome do oponente!
+│                      │
+│  [NOVAMENTE]         │
+│  [MENU PRINCIPAL]    │
+│  [SAIR]              │
+└──────────────────────┘
+
+==============================================
+DETALHES TÉCNICOS
+==============================================
+
+1. DETERMINAÇÃO DO VENCEDOR
+   -------------------------
+   bool whiteWon = !isWhiteTurn;
+   
+   Por quê "!isWhiteTurn"?
+   - Quando há checkmate, o turno JÁ FOI trocado
+   - Se isWhiteTurn == false, então brancas acabou de jogar
+   - Logo, pretas foi checkmateado
+   - Então brancas venceu (whiteWon = true)
+
+2. MODO DE JOGO
+   -------------
+   Verificações em ordem:
+   1. isMultiplayerMode? → Usa nomes da rede
+   2. ChessAI.Instance exists? → Verifica IA vs Jogador
+   3. Nenhum dos dois? → Fallback para "Brancas"/"Pretas"
+
+3. FORMATAÇÃO DA MENSAGEM
+   -----------------------
+   string winnerMessage = $"{winnerName} VENCE!";
+   
+   - Sempre em MAIÚSCULAS
+   - Sempre com "VENCE!" ao final
+   - Consistente com design anterior
+   - Impactante visualmente
+
+4. ATUALIZAÇÃO DE ESTATÍSTICAS
+   ----------------------------
+   Single Player:
+   - PlayerData.Instance.AddWin() ou AddLoss()
+   - Baseado em quem venceu (IA ou Jogador)
+   
+   Multiplayer:
+   - Cada cliente atualiza suas próprias stats
+   - Verifica se é whitePlayer ou blackPlayer
+   - Compara com quem venceu
+
+==============================================
+INTEGRAÇÃO COM OUTROS SISTEMAS
+==============================================
+
+1. PLAYER DATA SYSTEM
+   -------------------
+   - PlayerData.Instance.PlayerName
+   - Usado em single player
+   - Persistente via PlayerPrefs
+
+2. NETWORK SYSTEM
+   ---------------
+   - ChessNetworkBehaviour.WhitePlayerName
+   - ChessNetworkBehaviour.BlackPlayerName
+   - NetworkVariables sincronizadas
+   - Server authority
+
+3. AI SYSTEM
+   ----------
+   - ChessAI.Instance.isAIEnabled
+   - ChessAI.Instance.isAIWhite
+   - Determina se IA jogou e venceu
+
+4. GAME STATE SYSTEM
+   ------------------
+   - GameStateManager.Instance.WinnerText
+   - Armazena mensagem de vitória
+   - Usado pela UI
+
+5. UI SYSTEM
+   ----------
+   - ModernGameOverUI.winnerText
+   - Exibe GameStateManager.WinnerText
+   - Atualizado automaticamente
+
+==============================================
+TESTES SUGERIDOS
+==============================================
+
+SINGLE PLAYER vs IA:
+1. Definir nome no menu (ex: "João")
+2. Jogar contra IA como brancas
+3. Vencer: Deve mostrar "João VENCE!"
+4. Perder: Deve mostrar "IA VENCE!"
+5. Jogar como pretas
+6. Vencer: Deve mostrar "João VENCE!"
+7. Perder: Deve mostrar "IA VENCE!"
+
+MULTIPLAYER:
+1. Host define nome (ex: "João")
+2. Cliente define nome (ex: "Maria")
+3. João vence: Ambos veem "João VENCE!"
+4. Maria vence: Ambos veem "Maria VENCE!"
+
+MODO LOCAL (sem IA):
+1. Não ativar IA
+2. Jogar normalmente
+3. Checkmate: Deve mostrar "Brancas VENCE!" ou "Pretas VENCE!"
+
+==============================================
+POSSÍVEIS MELHORIAS FUTURAS
+==============================================
+
+1. ADICIONAR COR AO NOME
+   ----------------------
+   string winnerMessage = whiteWon ? 
+       $"<color=white>{winnerName}</color> VENCE!" :
+       $"<color=grey>{winnerName}</color> VENCE!";
+
+2. ANIMAÇÃO DO TEXTO
+   ------------------
+   - Fade in do nome
+   - Scale pulse
+   - Particle effects
+
+3. SOM PERSONALIZADO
+   -------------------
+   - Som diferente para vitória vs derrota
+   - Narração com nome do jogador
+
+4. AVATAR DO VENCEDOR
+   --------------------
+   - Mostrar foto/avatar ao lado do nome
+   - Icone de coroa para o vencedor
+
+5. ESTATÍSTICAS DETALHADAS
+   -------------------------
+   - "João venceu em 32 movimentos!"
+   - "Tempo total: 15:43"
+   - "Peças capturadas: 12"
+
+==============================================
+COMPATIBILIDADE
+==============================================
+
+FUNCIONA EM:
+- Unity 6 (6000.0)
+- Single Player vs IA
+- Multiplayer via Netcode for GameObjects
+- Modo local (fallback)
+
+REQUER:
+- PlayerData script
+- GameStateManager script
+- ChessNetworkBehaviour (para multiplayer)
+- ChessAI (para single player)
+- ModernGameOverUI
+
+==============================================
+CÓDIGO PRINCIPAL
+==============================================
+
+BoardManager.cs - GetWinnerName():
+```csharp
+private string GetWinnerName(bool whiteWon)
+{
+    // Multiplayer: usa nomes da rede
+    if (isMultiplayerMode && ChessNetworkBehaviour.Instance != null)
+    {
+        return whiteWon ? 
+            ChessNetworkBehaviour.Instance.WhitePlayerName : 
+            ChessNetworkBehaviour.Instance.BlackPlayerName;
+    }
+    // Single player: IA vs Jogador
+    else if (ChessAI.Instance != null)
+    {
+        bool aiIsWhite = ChessAI.Instance.isAIWhite;
+        bool aiWon = (aiIsWhite && whiteWon) || 
+                     (!aiIsWhite && !whiteWon);
+        
+        if (aiWon)
+            return "IA";
+        else
+            return PlayerData.Instance != null ? 
+                   PlayerData.Instance.PlayerName : 
+                   "Jogador";
+    }
+    // Fallback: modo local
+    else
+    {
+        return whiteWon ? "Brancas" : "Pretas";
+    }
+}
+```
+
+BoardManager.cs - EndGame():
+```csharp
+private void EndGame()
+{
+    bool whiteWon = !isWhiteTurn;
+    string winnerName = GetWinnerName(whiteWon);
+    string winnerMessage = $"{winnerName} VENCE!";
+    
+    // ... lógica de estatísticas ...
+    
+    if (GameStateManager.Instance != null)
+    {
+        GameStateManager.Instance.EndGame(winnerMessage);
+    }
+}
+```
+
+ChessNetworkBehaviour.cs - EndGameClientRpc():
+```csharp
+[ClientRpc]
+private void EndGameClientRpc(bool whiteWon)
+{
+    // ... lógica de estatísticas ...
+    
+    string winnerName = whiteWon ? 
+        WhitePlayerName : 
+        BlackPlayerName;
+    string winnerMessage = $"{winnerName} VENCE!";
+    
+    if (GameStateManager.Instance != null)
+    {
+        GameStateManager.Instance.EndGame(winnerMessage);
+    }
+}
+```
+
+==============================================
+FIM DO DOCUMENTO
+==============================================

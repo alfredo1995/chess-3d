@@ -231,7 +231,15 @@ public class ChessNetworkBehaviour : MonoBehaviour
             GameHUD.Instance.UpdatePlayerStats();
         }
 
-        Debug.Log($"Jogo finalizado! Brancas venceram: {whiteWon}, Você venceu: {playerWon}");
+        string winnerName = whiteWon ? WhitePlayerName : BlackPlayerName;
+        string winnerMessage = $"{winnerName} VENCE!";
+        
+        if (GameStateManager.Instance != null)
+        {
+            GameStateManager.Instance.EndGame(winnerMessage);
+        }
+
+        Debug.Log($"Jogo finalizado! {winnerMessage}, Você venceu: {playerWon}");
     }
 #else
     public void RequestMoveServerRpc(int fromX, int fromY, int toX, int toY)

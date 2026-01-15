@@ -354,9 +354,10 @@ public class BoardManager : MonoBehaviour
     private void EndGame()
     {
         bool whiteWon = !isWhiteTurn;
-        string winner = whiteWon ? "BRANCAS VENCEM!" : "PRETAS VENCEM!";
+        string winnerName = GetWinnerName(whiteWon);
+        string winnerMessage = $"{winnerName} VENCE!";
         
-        Debug.Log(winner);
+        Debug.Log($"{winnerName} venceu!");
 
         if (isMultiplayerMode && ChessNetworkBehaviour.Instance != null)
         {
@@ -383,7 +384,33 @@ public class BoardManager : MonoBehaviour
 
         if (GameStateManager.Instance != null)
         {
-            GameStateManager.Instance.EndGame(winner);
+            GameStateManager.Instance.EndGame(winnerMessage);
+        }
+    }
+
+    private string GetWinnerName(bool whiteWon)
+    {
+        if (isMultiplayerMode && ChessNetworkBehaviour.Instance != null)
+        {
+            return whiteWon ? ChessNetworkBehaviour.Instance.WhitePlayerName : ChessNetworkBehaviour.Instance.BlackPlayerName;
+        }
+        else if (ChessAI.Instance != null)
+        {
+            bool aiIsWhite = ChessAI.Instance.isAIWhite;
+            bool aiWon = (aiIsWhite && whiteWon) || (!aiIsWhite && !whiteWon);
+            
+            if (aiWon)
+            {
+                return "IA";
+            }
+            else
+            {
+                return PlayerData.Instance != null ? PlayerData.Instance.PlayerName : "Jogador";
+            }
+        }
+        else
+        {
+            return whiteWon ? "Brancas" : "Pretas";
         }
     }
 
