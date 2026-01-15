@@ -10,6 +10,7 @@ public class ModernMenuUI : MonoBehaviour
 
     [Header("Main Menu Buttons")]
     public Button playButton;
+    public Button multiplayerButton;
     public Button settingsButton;
     public Button quitButton;
 
@@ -54,6 +55,9 @@ public class ModernMenuUI : MonoBehaviour
     {
         if (playButton != null)
             playButton.onClick.AddListener(OnPlayClicked);
+
+        if (multiplayerButton != null)
+            multiplayerButton.onClick.AddListener(OnMultiplayerClicked);
 
         if (settingsButton != null)
             settingsButton.onClick.AddListener(OnSettingsClicked);
@@ -107,6 +111,17 @@ public class ModernMenuUI : MonoBehaviour
         if (GameStateManager.Instance != null)
         {
             GameStateManager.Instance.StartGame(aiEnabled, aiPlaysWhite, aiDepth);
+        }
+    }
+
+    private void OnMultiplayerClicked()
+    {
+        ShowSettings();
+        
+        MultiplayerMenuUI multiplayerUI = FindFirstObjectByType<MultiplayerMenuUI>();
+        if (multiplayerUI != null)
+        {
+            multiplayerUI.ShowMultiplayerMenu();
         }
     }
 

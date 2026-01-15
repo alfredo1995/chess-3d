@@ -30,6 +30,14 @@ public class BoardManager : MonoBehaviour
 
     public int[] EnPassantMove { set; get; }
 
+    private bool isMultiplayerMode = false;
+
+    public void SetMultiplayerMode(bool enabled)
+    {
+        isMultiplayerMode = enabled;
+        Debug.Log($"Multiplayer mode: {enabled}");
+    }
+
     void Start()
     {
         Instance = this;
@@ -115,6 +123,21 @@ public class BoardManager : MonoBehaviour
     {
         if (allowedMoves[x, y])
         {
+            int fromX = selectedChessman.CurrentX;
+            int fromY = selectedChessman.CurrentY;
+
+            if (isMultiplayerMode && ChessNetworkBehaviour.Instance != null)
+            {
+                ChessNetworkBehaviour.Instance.RequestMoveServerRpc(fromX, fromY, x, y);
+                
+                if (previousMat != null)
+                    selectedChessman.GetComponent<MeshRenderer>().material = previousMat;
+                
+                BoardHighlights.Instance.HideHighlights();
+                selectedChessman = null;
+                return;
+            }
+
             Chessman c = Chessmans[x, y];
 
             if (c != null && c.isWhite != isWhiteTurn)
@@ -369,6 +392,41 @@ public class BoardManager : MonoBehaviour
                 }
             }
         }
+    }
+
+    public bool NetworkMove(int fromX, int fromY, int toX, int toY)
+    {
+        Chessman movingPiece = Chessmans[fromX, fromY];
+        
+        if (movingPiece == null)
+        {
+            Debug.LogError($"No piece at ({fromX}, {fromY})");
+            return false;
+        }
+
+        if (Chessmans[toX, toY] != null)
+        {
+            GameObject capturedPiece = Chessmans[toX, toY].gameObject;
+            activeChessman.Remove(capturedPiece);
+            Destroy(capturedPiece);
+        }
+
+        Chessmans[toX, toY] = movingPiece;
+        Chessmans[fromX, fromY] = null;
+
+        movingPiece.transform.position = GetTileCenter(toX, toY);
+        movingPiece.SetPosition(toX, toY);
+
+        isWhiteTurn = !isWhiteTurn;
+
+        if (selectedChessman == movingPiece)
+        {
+            selectedChessman = null;
+            if (BoardHighlights.Instance != null)
+                BoardHighlights.Instance.HideHighlights();
+        }
+
+        return true;
     }
 }
 

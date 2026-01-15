@@ -1,0 +1,246 @@
+===============================================================================
+    SISTEMA MULTIPLAYER ONLINE - XADREZ 3D
+    Guia de Implementação Completo
+===============================================================================
+
+VISÃO GERAL
+-----------
+Sistema multiplayer usando Unity Netcode for GameObjects com arquitetura 
+server-authoritative para garantir sincronização e prevenir trapaças.
+
+===============================================================================
+PACOTES NECESSÁRIOS
+===============================================================================
+
+Antes de usar o multiplayer, instale via Package Manager (Window > Package Manager):
+
+1. Netcode for GameObjects (OBRIGATÓRIO)
+   - Versão recomendada: 1.8.0+
+   - Unity Registry > Procure "Netcode for GameObjects"
+
+2. Unity Transport (OPCIONAL)
+   - Versão recomendada: 2.0.0+
+   - Para transporte de rede otimizado
+
+3. Unity Relay (OPCIONAL)
+   - Para jogar online sem IP/porta
+   - Requer Unity Gaming Services
+
+===============================================================================
+SETUP DA CENA
+===============================================================================
+
+PASSO 1: Adicionar Unity Network Manager
+-----------------------------------------
+1. Crie GameObject vazio: GameObject > Create Empty
+2. Nomeie: "NetworkManagerObject"
+3. Add Component: "NetworkManager" (Unity Netcode)
+4. Add Component: "NetworkManager" (nosso script em /Assets/Scripts/)
+
+Configurações do Unity NetworkManager:
+- Transport: UnityTransport
+- Network Prefabs: (deixe vazio)
+
+PASSO 2: Adicionar Chess Network Controller
+--------------------------------------------
+1. Crie GameObject vazio: "ChessNetworkController"
+2. Add Component: "NetworkObject" (Unity Netcode)
+3. Add Component: "ChessNetworkBehaviour" (nosso script)
+
+PASSO 3: Configurar UI Multiplayer
+-----------------------------------
+1. Selecione o GameObject "ChessUI" (Canvas)
+2. Add Component: "MultiplayerMenuUI"
+3. Configure as referências (será feito com Bezi Actions)
+
+===============================================================================
+ARQUITETURA DO SISTEMA
+===============================================================================
+
+Scripts Criados:
+----------------
+
+1. NetworkManager.cs
+   - Singleton para gerenciar conexões
+   - StartHost(), StartClient(), Shutdown()
+
+2. ChessNetworkBehaviour.cs
+   - NetworkBehaviour principal
+   - RequestMoveServerRpc(): Envia movimento ao servidor
+   - BroadcastMoveClientRpc(): Distribui movimento validado
+   - NetworkVariables para sincronização de turno
+
+3. MultiplayerMenuUI.cs
+   - Interface Host/Join
+   - Status de conexão
+   - Handling de timeout
+
+4. BoardManager.cs (modificado)
+   - NetworkMove(): Aplica movimentos da rede
+   - SetMultiplayerMode(): Toggle multiplayer
+   - Integração com ChessNetworkBehaviour
+
+===============================================================================
+FLUXO DE JOGO
+===============================================================================
+
+JOGADOR 1 (HOST - Brancas):
+1. Menu > MULTIPLAYER > HOST
+2. Aguarda conexão do jogador 2
+3. Quando conectado, jogo inicia
+4. Host sempre joga com BRANCAS
+
+JOGADOR 2 (CLIENT - Pretas):
+1. Menu > MULTIPLAYER > JOIN
+2. Conecta ao host
+3. Quando conectado, jogo inicia  
+4. Client sempre joga com PRETAS
+
+DURANTE O JOGO:
+1. Jogador clica em peça e destino
+2. Movimento enviado ao servidor via RequestMoveServerRpc
+3. Servidor valida:
+   - É o turno correto do jogador?
+   - Movimento é válido pelas regras?
+4. Se válido, servidor aplica e faz broadcast
+5. Ambos clientes recebem movimento e atualizam tabuleiro
+
+===============================================================================
+SEGURANÇA
+===============================================================================
+
+Validação Server-Side:
+- Todos os movimentos são validados pelo servidor
+- Jogador só pode mover no seu turno
+- Movimentos inválidos são rejeitados
+- Estado do jogo mantido pelo servidor
+
+Prevenção de Trapaças:
+- Cliente não pode forçar movimento inválido
+- Turnos controlados por NetworkVariable
+- Broadcast apenas de movimentos validados
+
+===============================================================================
+JOGAR ONLINE (INTERNET)
+===============================================================================
+
+OPÇÃO 1: Unity Relay (Recomendado)
+-----------------------------------
+Unity Relay permite jogar online sem port forwarding:
+
+1. Setup Unity Gaming Services:
+   - Edit > Project Settings > Services
+   - Criar Unity Project ID
+   - Ativar Relay service
+
+2. Código adicional necessário (não implementado ainda):
+   - Host: Criar allocation e join code
+   - Client: Usar join code para conectar
+   - Ver documentação Unity Relay
+
+OPÇÃO 2: Port Forwarding (Rede Local/IP Direto)
+------------------------------------------------
+1. Configure port forwarding no roteador
+2. Porta padrão: 7777
+3. Host compartilha IP externo
+4. Client conecta via IP:7777
+
+===============================================================================
+TROUBLESHOOTING
+===============================================================================
+
+PROBLEMA: "NetworkManager.Singleton is null"
+SOLUÇÃO: Certifique-se que Unity NetworkManager está na cena
+
+PROBLEMA: Client não conecta
+SOLUÇÃO: 
+- Verifique firewall (porta 7777)
+- Ambos na mesma rede?
+- Use Unity Relay para evitar NAT
+
+PROBLEMA: Movimentos não sincronizam
+SOLUÇÃO:
+- ChessNetworkBehaviour na cena?
+- Tem NetworkObject component?
+- Veja logs de erro no console
+
+PROBLEMA: Peças não aparecem
+SOLUÇÃO: 
+- Peças são criadas localmente (não via rede)
+- Ambos devem ter mesma configuração inicial
+- Apenas movimentos são sincronizados
+
+===============================================================================
+PRÓXIMOS PASSOS
+===============================================================================
+
+Melhorias Sugeridas:
+
+1. Sistema de Lobby
+   - Lista de salas disponíveis
+   - Criar/entrar salas com nome
+   - Matchmaking automático
+
+2. Chat
+   - Mensagens entre jogadores
+   - Comandos (oferecer empate, resignar)
+
+3. Reconexão
+   - Salvar estado do jogo
+   - Reconectar se desconectar
+
+4. Timer
+   - Relógio de xadrez
+   - Tempo por jogador
+   - Tempo por movimento
+
+5. Replay
+   - Salvar partidas
+   - Revisar movimentos
+   - Exportar PGN
+
+===============================================================================
+CHECKLIST DE IMPLEMENTAÇÃO
+===============================================================================
+
+Instalação:
+[ ] Instalar Netcode for GameObjects package
+[ ] Instalar Unity Transport package
+[ ] (Opcional) Instalar Relay package
+
+Setup Cena:
+[ ] Criar NetworkManagerObject com componentes
+[ ] Criar ChessNetworkController
+[ ] Adicionar MultiplayerMenuUI ao Canvas
+[ ] Criar painel UI multiplayer
+[ ] Adicionar botão MULTIPLAYER no menu
+
+Configuração:
+[ ] Conectar referências UI no Inspector
+[ ] Configurar NetworkManager transport
+[ ] Testar em Editor (Host + Client)
+
+Testes:
+[ ] Build do jogo
+[ ] Testar Host em um PC
+[ ] Testar Client em outro PC
+[ ] Verificar sincronização de movimentos
+
+(Opcional) Online:
+[ ] Configurar Unity Gaming Services
+[ ] Implementar Unity Relay
+[ ] Testar conexão pela internet
+
+===============================================================================
+REFERÊNCIAS
+===============================================================================
+
+- Unity Netcode Docs: https://docs-multiplayer.unity3d.com/
+- Unity Transport: https://docs.unity3d.com/Packages/com.unity.transport@latest
+- Unity Relay: https://docs.unity.com/relay/
+- Best Practices: https://docs-multiplayer.unity3d.com/netcode/current/learn/
+
+===============================================================================
+Status: REQUER INSTALAÇÃO DOS PACOTES UNITY NETCODE
+Última atualização: 2024
+===============================================================================
