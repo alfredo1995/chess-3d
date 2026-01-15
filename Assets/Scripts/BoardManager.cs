@@ -30,16 +30,13 @@ public class BoardManager : MonoBehaviour
 
     public int[] EnPassantMove { set; get; }
 
-    // Use this for initialization
     void Start()
     {
         Instance = this;
         EnPassantMove = new int[2] { -1, -1 };
         
-        if (GameStateManager.Instance != null && GameStateManager.Instance.CurrentState == GameState.Playing)
-        {
-            SpawnAllChessmans();
-        }
+        activeChessman = new List<GameObject>();
+        Chessmans = new Chessman[8, 8];
     }
 
     // Update is called once per frame
@@ -213,6 +210,24 @@ public class BoardManager : MonoBehaviour
 
     private void SpawnChessman(int index, int x, int y, bool isWhite)
     {
+        if (chessmanPrefabs == null || chessmanPrefabs.Count == 0)
+        {
+            Debug.LogError("chessmanPrefabs está vazio ou nulo!");
+            return;
+        }
+
+        if (index < 0 || index >= chessmanPrefabs.Count)
+        {
+            Debug.LogError($"Índice {index} fora do range! Total de prefabs: {chessmanPrefabs.Count}");
+            return;
+        }
+
+        if (chessmanPrefabs[index] == null)
+        {
+            Debug.LogError($"Prefab no índice {index} é nulo!");
+            return;
+        }
+
         Vector3 position = GetTileCenter(x, y);
         GameObject go;
 
@@ -229,6 +244,8 @@ public class BoardManager : MonoBehaviour
         Chessmans[x, y] = go.GetComponent<Chessman>();
         Chessmans[x, y].SetPosition(x, y);
         activeChessman.Add(go);
+        
+        Debug.Log($"Peça criada: {go.name} em ({x}, {y})");
     }
 
     private Vector3 GetTileCenter(int x, int y)
@@ -313,12 +330,16 @@ public class BoardManager : MonoBehaviour
 
     public void ResetGame()
     {
+        Debug.Log("BoardManager.ResetGame() chamado!");
         ClearBoard();
         SpawnAllChessmans();
+        Debug.Log($"SpawnAllChessmans() executado. Total de peças ativas: {activeChessman?.Count ?? 0}");
         isWhiteTurn = true;
         EnPassantMove = new int[2] { -1, -1 };
         selectedChessman = null;
-        BoardHighlights.Instance.HideHighlights();
+        
+        if (BoardHighlights.Instance != null)
+            BoardHighlights.Instance.HideHighlights();
 
         if (ChessAI.Instance != null && ChessAI.Instance.isAIEnabled && ChessAI.Instance.isAIWhite)
         {

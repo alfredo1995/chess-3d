@@ -57,6 +57,8 @@ public class GameStateManager : MonoBehaviour
 
     public void StartGame(bool aiEnabled, bool aiPlaysWhite, int aiDepth)
     {
+        Debug.Log($"GameStateManager.StartGame() chamado! AI={aiEnabled}, Brancas={aiPlaysWhite}, Depth={aiDepth}");
+        
         if (ChessAI.Instance != null)
         {
             ChessAI.Instance.isAIEnabled = aiEnabled;
@@ -66,10 +68,16 @@ public class GameStateManager : MonoBehaviour
 
         if (BoardManager.Instance != null)
         {
+            Debug.Log("Chamando BoardManager.ResetGame()...");
             BoardManager.Instance.ResetGame();
+        }
+        else
+        {
+            Debug.LogError("BoardManager.Instance é nulo!");
         }
 
         SetState(GameState.Playing);
+        Debug.Log("Estado mudado para Playing");
     }
 
     public void EndGame(string winner)
