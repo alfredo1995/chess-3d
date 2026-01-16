@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: afb8ec5f8e648514c80587457cc0e567, type: 3}
+  m_Name: Step01_Introducao
+  m_EditorClassIdentifier: 
+  stepTitle: Bem-vindo ao Xadrez!
+  stepDescription: "Este tutorial vai ensinar voc\xEA a jogar xadrez. Vamos come\xE7ar
+    conhecendo o tabuleiro de 8x8 casas, onde as pe\xE7as brancas come\xE7am nas
+    duas primeiras fileiras e as pretas nas duas \xFAltimas."
+  stepIndex: 0
+  highlightPiece: 0
+  pieceToHighlight: 
+  highlightPosition: {x: 0, y: 0}
+  usesCustomBoard: 0
+  fenPosition: 
+  requiresMove: 0
+  requiredFrom: {x: 0, y: 0}
+  requiredTo: {x: 0, y: 0}
+  allowAnyMove: 0
+  completionMessage: "\xD3timo! Vamos conhecer as pe\xE7as."
+  autoCompleteDelay: 3

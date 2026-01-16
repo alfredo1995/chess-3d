@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a57e28521618f134295dde6e6cf92019, type: 3}
+  m_Name: Level07_Calculista
+  m_EditorClassIdentifier: 
+  levelName: O Calculista
+  levelNumber: 6
+  storyText: "Calcula cada variante com precis\xE3o matem\xE1tica."
+  levelIcon: {fileID: 0}
+  requiredLevel: 6
+  requiredStars: 15
+  aiDepth: 4
+  aiPlaysWhite: 0
+  aiPersonality: 2
+  bossDescription: "Mestre do C\xE1lculo"
+  hasTimeLimit: 0
+  timeLimitSeconds: 300
+  hasMoveLimit: 0
+  moveLimit: 50
+  specialRule: 
+  useCustomStartPosition: 0
+  customFenPosition: 
+  starsForWin: 3
+  starsForTimeBonus: 1
+  baseExperience: 400
+  preGameDialogue:
+  - speaker: Calculista
+    text: "J\xE1 calculei as pr\xF3ximas 10 jogadas. E voc\xEA?"
+    portrait: {fileID: 0}
+  postWinDialogue:
+  - speaker: Calculista
+    text: "Voc\xEA calculou melhor do que eu... impressionante!"
+    portrait: {fileID: 0}
+  postLoseDialogue:
+  - speaker: Calculista
+    text: "Meus c\xE1lculos estavam corretos!"
+    portrait: {fileID: 0}

@@ -7,12 +7,22 @@ public class ModernMenuUI : MonoBehaviour
     [Header("Menu Panels")]
     public GameObject mainMenuPanel;
     public GameObject settingsPanel;
+    public GameObject tutorialPanel;
 
     [Header("Main Menu Buttons")]
     public Button playButton;
+    public Button tutorialButton;
     public Button multiplayerButton;
     public Button settingsButton;
     public Button quitButton;
+    
+    [Header("Tutorial UI")]
+    public Button tutorialCloseButton;
+    public Button startInteractiveTutorialButton;
+    
+    [Header("Game Mode Buttons")]
+    public Button puzzleModeButton;
+    public Button campaignModeButton;
 
     [Header("Settings UI")]
     public Toggle aiEnabledToggle;
@@ -52,8 +62,13 @@ public class ModernMenuUI : MonoBehaviour
 
         if (GameStateManager.Instance.CurrentState == GameState.MainMenu)
         {
-            if (mainMenuPanel != null && !mainMenuPanel.activeSelf && !settingsPanel.activeSelf)
+            // Só volta ao menu principal se NENHUM painel estiver ativo
+            if (mainMenuPanel != null && !mainMenuPanel.activeSelf && 
+                !settingsPanel.activeSelf && 
+                (tutorialPanel == null || !tutorialPanel.activeSelf))
+            {
                 ShowMainMenu();
+            }
         }
         else if (GameStateManager.Instance.CurrentState == GameState.Playing)
         {
@@ -66,8 +81,20 @@ public class ModernMenuUI : MonoBehaviour
 
     private void SetupButtons()
     {
+        Debug.Log("ModernMenuUI.SetupButtons() iniciado");
+        
         if (playButton != null)
             playButton.onClick.AddListener(OnPlayClicked);
+
+        if (tutorialButton != null)
+        {
+            Debug.Log("Tutorial button encontrado, adicionando listener");
+            tutorialButton.onClick.AddListener(OnTutorialClicked);
+        }
+        else
+        {
+            Debug.LogError("Tutorial button é NULL!");
+        }
 
         if (multiplayerButton != null)
             multiplayerButton.onClick.AddListener(OnMultiplayerClicked);
@@ -80,6 +107,18 @@ public class ModernMenuUI : MonoBehaviour
 
         if (backButton != null)
             backButton.onClick.AddListener(OnBackClicked);
+
+        if (tutorialCloseButton != null)
+            tutorialCloseButton.onClick.AddListener(OnTutorialCloseClicked);
+
+        if (startInteractiveTutorialButton != null)
+            startInteractiveTutorialButton.onClick.AddListener(OnStartInteractiveTutorialClicked);
+
+        if (puzzleModeButton != null)
+            puzzleModeButton.onClick.AddListener(OnPuzzleModeClicked);
+
+        if (campaignModeButton != null)
+            campaignModeButton.onClick.AddListener(OnCampaignModeClicked);
     }
 
     private void SetupSettings()
@@ -137,12 +176,44 @@ public class ModernMenuUI : MonoBehaviour
     {
         if (mainMenuPanel != null) mainMenuPanel.SetActive(true);
         if (settingsPanel != null) settingsPanel.SetActive(false);
+        if (tutorialPanel != null) tutorialPanel.SetActive(false);
     }
 
     private void ShowSettings()
     {
         if (mainMenuPanel != null) mainMenuPanel.SetActive(false);
         if (settingsPanel != null) settingsPanel.SetActive(true);
+        if (tutorialPanel != null) tutorialPanel.SetActive(false);
+    }
+
+    private void ShowTutorial()
+    {
+        Debug.Log("ShowTutorial() iniciado");
+        
+        if (mainMenuPanel != null)
+        {
+            Debug.Log("Desativando mainMenuPanel");
+            mainMenuPanel.SetActive(false);
+        }
+        
+        if (settingsPanel != null)
+        {
+            Debug.Log("Desativando settingsPanel");
+            settingsPanel.SetActive(false);
+        }
+        
+        if (tutorialPanel != null)
+        {
+            Debug.Log("Ativando tutorialPanel");
+            tutorialPanel.SetActive(true);
+            Debug.Log($"tutorialPanel.activeSelf = {tutorialPanel.activeSelf}");
+        }
+        else
+        {
+            Debug.LogError("tutorialPanel é NULL!");
+        }
+        
+        Debug.Log("ShowTutorial() concluído");
     }
 
     private void OnPlayClicked()
@@ -175,6 +246,55 @@ public class ModernMenuUI : MonoBehaviour
     private void OnSettingsClicked()
     {
         ShowSettings();
+    }
+
+    private void OnTutorialClicked()
+    {
+        Debug.Log("OnTutorialClicked chamado! Abrindo painel de tutorial.");
+        ShowTutorial();
+    }
+
+    private void OnTutorialCloseClicked()
+    {
+        ShowMainMenu();
+    }
+
+    private void OnStartInteractiveTutorialClicked()
+    {
+        Debug.Log("OnStartInteractiveTutorialClicked chamado!");
+        
+        if (TutorialManager.Instance != null)
+        {
+            Debug.Log("TutorialManager.Instance encontrado, chamando StartTutorial()");
+            TutorialManager.Instance.StartTutorial();
+        }
+        else
+        {
+            Debug.LogError("TutorialManager.Instance é NULL!");
+        }
+
+        if (tutorialPanel != null)
+            tutorialPanel.SetActive(false);
+    }
+
+    private void OnPuzzleModeClicked()
+    {
+        PuzzleUI puzzleUI = FindFirstObjectByType<PuzzleUI>();
+        if (puzzleUI != null)
+        {
+            puzzleUI.ShowSelection();
+            ShowMainMenu();
+        }
+    }
+
+    private void OnCampaignModeClicked()
+    {
+        CampaignUI campaignUI = FindFirstObjectByType<CampaignUI>();
+        if (campaignUI != null)
+        {
+            campaignUI.ShowLevelSelection();
+            ShowMainMenu();
+        }
     }
 
     private void OnQuitClicked()

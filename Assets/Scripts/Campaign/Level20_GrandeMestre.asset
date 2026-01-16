@@ -1,0 +1,102 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a57e28521618f134295dde6e6cf92019, type: 3}
+  m_Name: Level20_GrandeMestre
+  m_EditorClassIdentifier: 
+  levelName: O GRANDE MESTRE
+  levelNumber: 19
+  storyText: "O advers\xE1rio final. Invicto h\xE1 20 anos. Campe\xE3o Mundial. A
+    lenda definitiva do xadrez."
+  levelIcon: {fileID: 0}
+  requiredLevel: 19
+  requiredStars: 54
+  aiDepth: 6
+  aiPlaysWhite: 1
+  aiPersonality: 5
+  bossDescription: "CAMPE\xC3O MUNDIAL - INVICTO H\xC1 20 ANOS"
+  hasTimeLimit: 1
+  timeLimitSeconds: 900
+  hasMoveLimit: 1
+  moveLimit: 75
+  specialRule: O DESAFIO DEFINITIVO - O melhor do melhor!
+  useCustomStartPosition: 0
+  customFenPosition: 
+  starsForWin: 3
+  starsForTimeBonus: 1
+  baseExperience: 2000
+  preGameDialogue:
+  - speaker: Grande Mestre
+    text: ...
+    portrait: {fileID: 0}
+  - speaker: Grande Mestre
+    text: "Ent\xE3o voc\xEA venceu meu guardi\xE3o."
+    portrait: {fileID: 0}
+  - speaker: Grande Mestre
+    text: "Impressionante. Faz 20 anos que ningu\xE9m chega t\xE3o longe."
+    portrait: {fileID: 0}
+  - speaker: Mentor
+    text: "Este \xE9 o momento! Todo o seu treinamento foi para isto!"
+    portrait: {fileID: 0}
+  - speaker: Grande Mestre
+    text: 15 minutos. 75 movimentos. Tabuleiro de batalha.
+    portrait: {fileID: 0}
+  - speaker: Grande Mestre
+    text: "Mostre-me... se voc\xEA realmente tem o que \xE9 preciso para ser um Grande
+      Mestre."
+    portrait: {fileID: 0}
+  - speaker: Grande Mestre
+    text: Que comece... a partida final!
+    portrait: {fileID: 0}
+  postWinDialogue:
+  - speaker: Grande Mestre
+    text: ...
+    portrait: {fileID: 0}
+  - speaker: Grande Mestre
+    text: "Inacredit\xE1vel..."
+    portrait: {fileID: 0}
+  - speaker: Grande Mestre
+    text: Pela primeira vez em 20 anos... fui derrotado.
+    portrait: {fileID: 0}
+  - speaker: Grande Mestre
+    text: "Voc\xEA n\xE3o apenas me venceu. Voc\xEA... superou todos os limites."
+    portrait: {fileID: 0}
+  - speaker: Grande Mestre
+    text: "Parab\xE9ns. Voc\xEA \xE9 agora... um verdadeiro GRANDE MESTRE!"
+    portrait: {fileID: 0}
+  - speaker: Mentor
+    text: "VOC\xCA CONSEGUIU! CAMPE\xC3O! Eu sempre soube que voc\xEA seria especial!"
+    portrait: {fileID: 0}
+  - speaker: Mentor
+    text: "Sua jornada foi extraordin\xE1ria. Do iniciante ao Grande Mestre!"
+    portrait: {fileID: 0}
+  - speaker: Grande Mestre
+    text: "Continue jogando. Continue aprendendo. O xadrez \xE9 infinito."
+    portrait: {fileID: 0}
+  - speaker: Grande Mestre
+    text: "E voc\xEA... ainda tem muito a conquistar. Este \xE9 apenas o come\xE7o."
+    portrait: {fileID: 0}
+  postLoseDialogue:
+  - speaker: Grande Mestre
+    text: "Voc\xEA jogou bem. Muito bem, na verdade."
+    portrait: {fileID: 0}
+  - speaker: Grande Mestre
+    text: "Mas n\xE3o foi suficiente. Ainda n\xE3o."
+    portrait: {fileID: 0}
+  - speaker: Grande Mestre
+    text: Treine mais. Estude mais. E volte quando estiver pronto.
+    portrait: {fileID: 0}
+  - speaker: Grande Mestre
+    text: "Voc\xEA tem potencial. S\xF3 precisa liberar ele completamente."
+    portrait: {fileID: 0}
+  - speaker: Mentor
+    text: "N\xE3o desista! Voc\xEA chegou t\xE3o longe! Tente novamente!"
+    portrait: {fileID: 0}

@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a57e28521618f134295dde6e6cf92019, type: 3}
+  m_Name: Level14_Pressao
+  m_EditorClassIdentifier: 
+  levelName: "Sob Press\xE3o"
+  levelNumber: 13
+  storyText: "Voc\xEA tem apenas 50 movimentos para vencer. Use-os sabiamente!"
+  levelIcon: {fileID: 0}
+  requiredLevel: 13
+  requiredStars: 36
+  aiDepth: 5
+  aiPlaysWhite: 1
+  aiPersonality: 1
+  bossDescription: "Mestre da Resist\xEAncia"
+  hasTimeLimit: 0
+  timeLimitSeconds: 300
+  hasMoveLimit: 1
+  moveLimit: 50
+  specialRule: "Voc\xEA deve vencer em 50 movimentos ou menos"
+  useCustomStartPosition: 0
+  customFenPosition: 
+  starsForWin: 3
+  starsForTimeBonus: 1
+  baseExperience: 850
+  preGameDialogue:
+  - speaker: "Press\xE3o"
+    text: "Voc\xEA tem 50 movimentos. Consegue me vencer a tempo?"
+    portrait: {fileID: 0}
+  - speaker: Mentor
+    text: "Seja eficiente! N\xE3o desperdice movimentos!"
+    portrait: {fileID: 0}
+  postWinDialogue:
+  - speaker: "Press\xE3o"
+    text: "Voc\xEA foi eficiente e mortal. Parab\xE9ns!"
+    portrait: {fileID: 0}
+  postLoseDialogue:
+  - speaker: "Press\xE3o"
+    text: O tempo... ops, os movimentos acabaram!
+    portrait: {fileID: 0}

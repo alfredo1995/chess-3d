@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8cb192a35bc77a34abf2693334f6d0ad, type: 3}
+  m_Name: Puzzle_M2_03
+  m_EditorClassIdentifier: 
+  puzzleName: Ataque de Torres
+  puzzleId: mate2_003
+  description: "Duas torres s\xE3o uma for\xE7a impar\xE1vel!"
+  difficulty: 0
+  puzzleType: 1
+  fenPosition: 6k1/5ppp/8/8/8/8/R4PPP/R5K1 w - - 0 1
+  whiteToMove: 1
+  solutionMoves:
+  - from: {x: 0, y: 1}
+    to: {x: 7, y: 1}
+    isPlayerMove: 1
+  - from: {x: 6, y: 7}
+    to: {x: 5, y: 7}
+    isPlayerMove: 0
+  - from: {x: 0, y: 0}
+    to: {x: 0, y: 7}
+    isPlayerMove: 1
+  movesToMate: 2
+  hint1: Use a escada das torres
+  hint2: Empurre o rei para o canto
+  hint3: Rh2+ Kg7 Ra8#
+  starsForCompletion: 3
+  baseScore: 200

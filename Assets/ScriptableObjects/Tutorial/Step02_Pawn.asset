@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: afb8ec5f8e648514c80587457cc0e567, type: 3}
+  m_Name: Step02_Pawn
+  m_EditorClassIdentifier: 
+  stepTitle: "O Pe\xE3o"
+  stepDescription: "O pe\xE3o move-se 1 casa para frente (2 casas no primeiro movimento).
+    Captura na diagonal. Clique no pe\xE3o branco central e mova-o 2 casas \xE0 frente."
+  stepIndex: 1
+  highlightPiece: 1
+  pieceToHighlight: 
+  highlightPosition: {x: 4, y: 1}
+  usesCustomBoard: 0
+  fenPosition: 
+  requiresMove: 1
+  requiredFrom: {x: 4, y: 1}
+  requiredTo: {x: 4, y: 3}
+  allowAnyMove: 0
+  completionMessage: "Perfeito! O pe\xE3o avan\xE7ou 2 casas em seu primeiro movimento."
+  autoCompleteDelay: 0

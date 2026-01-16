@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a57e28521618f134295dde6e6cf92019, type: 3}
+  m_Name: Level02_Cauteloso
+  m_EditorClassIdentifier: 
+  levelName: O Cauteloso
+  levelNumber: 1
+  storyText: "Um jogador defensivo que raramente comete erros, mas tamb\xE9m n\xE3o
+    arrisca."
+  levelIcon: {fileID: 0}
+  requiredLevel: 1
+  requiredStars: 0
+  aiDepth: 2
+  aiPlaysWhite: 1
+  aiPersonality: 1
+  bossDescription: Jogador Defensivo
+  hasTimeLimit: 0
+  timeLimitSeconds: 300
+  hasMoveLimit: 0
+  moveLimit: 50
+  specialRule: 
+  useCustomStartPosition: 0
+  customFenPosition: 
+  starsForWin: 3
+  starsForTimeBonus: 1
+  baseExperience: 150
+  preGameDialogue:
+  - speaker: Cauteloso
+    text: "Prefiro jogar com seguran\xE7a. Vamos ver se voc\xEA consegue me vencer!"
+    portrait: {fileID: 0}
+  postWinDialogue:
+  - speaker: Cauteloso
+    text: "Voc\xEA jogou bem! Talvez eu devesse arriscar mais..."
+    portrait: {fileID: 0}
+  postLoseDialogue:
+  - speaker: Cauteloso
+    text: "Viu? Jogar com seguran\xE7a funciona!"
+    portrait: {fileID: 0}

@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8cb192a35bc77a34abf2693334f6d0ad, type: 3}
+  m_Name: Puzzle_T06_RemoveDefender
+  m_EditorClassIdentifier: 
+  puzzleName: Remover o Defensor
+  puzzleId: tactical_006
+  description: "Elimine a pe\xE7a que defende!"
+  difficulty: 1
+  puzzleType: 4
+  fenPosition: r1bq1rk1/ppp2ppp/2n5/3p4/3P4/2N5/PPP2PPP/R1BQ1RK1 w - - 0 1
+  whiteToMove: 1
+  solutionMoves:
+  - from: {x: 2, y: 2}
+    to: {x: 3, y: 4}
+    isPlayerMove: 1
+  movesToMate: 0
+  hint1: Capture o defensor
+  hint2: O cavalo em c6 defende d4
+  hint3: Nxd5 remove o defensor
+  starsForCompletion: 3
+  baseScore: 200

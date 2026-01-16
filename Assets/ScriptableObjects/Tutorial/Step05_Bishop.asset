@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: afb8ec5f8e648514c80587457cc0e567, type: 3}
+  m_Name: Step05_Bishop
+  m_EditorClassIdentifier: 
+  stepTitle: O Bispo
+  stepDescription: O bispo move-se em diagonal por quantas casas quiser. Cada bispo
+    permanece em casas da mesma cor. Mova o bispo branco na diagonal.
+  stepIndex: 4
+  highlightPiece: 1
+  pieceToHighlight: 
+  highlightPosition: {x: 2, y: 0}
+  usesCustomBoard: 1
+  fenPosition: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/2B3B1 w KQkq - 0 1
+  requiresMove: 1
+  requiredFrom: {x: 2, y: 0}
+  requiredTo: {x: 5, y: 3}
+  allowAnyMove: 0
+  completionMessage: Perfeito! O bispo deslizou pela diagonal.
+  autoCompleteDelay: 0

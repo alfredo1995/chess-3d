@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: afb8ec5f8e648514c80587457cc0e567, type: 3}
+  m_Name: Step12_Checkmate
+  m_EditorClassIdentifier: 
+  stepTitle: "Xeque-mate - Vit\xF3ria!"
+  stepDescription: "Xeque-mate ocorre quando o rei est\xE1 em xeque e N\xC3O h\xE1
+    forma de escapar. O jogo termina! Complete este mate simples movendo a rainha."
+  stepIndex: 11
+  highlightPiece: 1
+  pieceToHighlight: 
+  highlightPosition: {x: 3, y: 6}
+  usesCustomBoard: 1
+  fenPosition: 4k3/8/4K3/8/8/8/3Q4/8 w - - 0 1
+  requiresMove: 1
+  requiredFrom: {x: 3, y: 1}
+  requiredTo: {x: 4, y: 1}
+  allowAnyMove: 0
+  completionMessage: "XEQUE-MATE! Parab\xE9ns, voc\xEA completou o tutorial b\xE1sico!
+    Agora est\xE1 pronto para jogar xadrez!"
+  autoCompleteDelay: 0

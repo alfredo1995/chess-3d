@@ -1,0 +1,59 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a57e28521618f134295dde6e6cf92019, type: 3}
+  m_Name: Level19_Guardiao
+  m_EditorClassIdentifier: 
+  levelName: "O Guardi\xE3o"
+  levelNumber: 18
+  storyText: "O guardi\xE3o que protege o Grande Mestre. Ven\xE7a-o para enfrentar
+    o desafio final!"
+  levelIcon: {fileID: 0}
+  requiredLevel: 18
+  requiredStars: 51
+  aiDepth: 6
+  aiPlaysWhite: 0
+  aiPersonality: 5
+  bossDescription: "Guardi\xE3o do Grande Mestre"
+  hasTimeLimit: 1
+  timeLimitSeconds: 480
+  hasMoveLimit: 0
+  moveLimit: 50
+  specialRule: "Protetor do campe\xE3o mundial"
+  useCustomStartPosition: 0
+  customFenPosition: 
+  starsForWin: 3
+  starsForTimeBonus: 1
+  baseExperience: 1300
+  preGameDialogue:
+  - speaker: "Guardi\xE3o"
+    text: "Ningu\xE9m chega ao Grande Mestre sem passar por mim."
+    portrait: {fileID: 0}
+  - speaker: "Guardi\xE3o"
+    text: "Voc\xEA impressionou chegando at\xE9 aqui. Mas acaba agora!"
+    portrait: {fileID: 0}
+  - speaker: Mentor
+    text: "Mais um passo e voc\xEA enfrentar\xE1 o Grande Mestre! Vamos l\xE1!"
+    portrait: {fileID: 0}
+  postWinDialogue:
+  - speaker: "Guardi\xE3o"
+    text: "Voc\xEA... passou. O Grande Mestre espera por voc\xEA."
+    portrait: {fileID: 0}
+  - speaker: "Guardi\xE3o"
+    text: "Boa sorte. Voc\xEA vai precisar."
+    portrait: {fileID: 0}
+  - speaker: Mentor
+    text: "VOC\xCA CONSEGUIU! S\xF3 falta o Grande Mestre!"
+    portrait: {fileID: 0}
+  postLoseDialogue:
+  - speaker: "Guardi\xE3o"
+    text: "Voc\xEA n\xE3o est\xE1 pronto para o Grande Mestre."
+    portrait: {fileID: 0}

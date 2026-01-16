@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a57e28521618f134295dde6e6cf92019, type: 3}
+  m_Name: Level04_Agressivo
+  m_EditorClassIdentifier: 
+  levelName: O Agressivo
+  levelNumber: 3
+  storyText: "Cuidado! Este advers\xE1rio ataca sem parar desde o primeiro movimento."
+  levelIcon: {fileID: 0}
+  requiredLevel: 3
+  requiredStars: 6
+  aiDepth: 3
+  aiPlaysWhite: 1
+  aiPersonality: 0
+  bossDescription: Atacante Furioso
+  hasTimeLimit: 0
+  timeLimitSeconds: 300
+  hasMoveLimit: 0
+  moveLimit: 50
+  specialRule: "IA ataca agressivamente desde o in\xEDcio"
+  useCustomStartPosition: 0
+  customFenPosition: 
+  starsForWin: 3
+  starsForTimeBonus: 1
+  baseExperience: 250
+  preGameDialogue:
+  - speaker: Agressivo
+    text: "Sem defesa! S\xF3 ataque! Prepare-se!"
+    portrait: {fileID: 0}
+  - speaker: Mentor
+    text: Cuidado! Defenda-se bem e contra-ataque no momento certo.
+    portrait: {fileID: 0}
+  postWinDialogue:
+  - speaker: Agressivo
+    text: "Grr... voc\xEA defendeu bem demais!"
+    portrait: {fileID: 0}
+  postLoseDialogue:
+  - speaker: Agressivo
+    text: Haha! O ataque sempre vence!
+    portrait: {fileID: 0}

@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a57e28521618f134295dde6e6cf92019, type: 3}
+  m_Name: Level18_Lenda
+  m_EditorClassIdentifier: 
+  levelName: A Lenda Viva
+  levelNumber: 17
+  storyText: Uma lenda do xadrez. Dizem que jogou contra os maiores mestres do mundo.
+  levelIcon: {fileID: 0}
+  requiredLevel: 17
+  requiredStars: 48
+  aiDepth: 6
+  aiPlaysWhite: 1
+  aiPersonality: 5
+  bossDescription: Lenda do Xadrez
+  hasTimeLimit: 1
+  timeLimitSeconds: 600
+  hasMoveLimit: 1
+  moveLimit: 60
+  specialRule: "10 minutos E 60 movimentos m\xE1ximo"
+  useCustomStartPosition: 0
+  customFenPosition: 
+  starsForWin: 3
+  starsForTimeBonus: 1
+  baseExperience: 1200
+  preGameDialogue:
+  - speaker: Lenda
+    text: "J\xE1 enfrentei Grandes Mestres. Voc\xEA est\xE1 pronto para este n\xEDvel?"
+    portrait: {fileID: 0}
+  - speaker: Lenda
+    text: 10 minutos, 60 movimentos. Mostre sua maestria!
+    portrait: {fileID: 0}
+  - speaker: Mentor
+    text: "Este \xE9 um dos maiores desafios! Concentre-se!"
+    portrait: {fileID: 0}
+  postWinDialogue:
+  - speaker: Lenda
+    text: "Voc\xEA... tem o que \xE9 preciso para ser uma lenda tamb\xE9m!"
+    portrait: {fileID: 0}
+  - speaker: Lenda
+    text: "Faz tempo que n\xE3o enfrento algu\xE9m do seu n\xEDvel!"
+    portrait: {fileID: 0}
+  postLoseDialogue:
+  - speaker: Lenda
+    text: "N\xE3o se torna lenda por acaso!"
+    portrait: {fileID: 0}

@@ -1,0 +1,52 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a57e28521618f134295dde6e6cf92019, type: 3}
+  m_Name: Level15_Veterano
+  m_EditorClassIdentifier: 
+  levelName: O Veterano
+  levelNumber: 14
+  storyText: "40 anos de experi\xEAncia em xadrez. Um advers\xE1rio formid\xE1vel!"
+  levelIcon: {fileID: 0}
+  requiredLevel: 14
+  requiredStars: 39
+  aiDepth: 5
+  aiPlaysWhite: 0
+  aiPersonality: 2
+  bossDescription: Veterano de 40 anos
+  hasTimeLimit: 0
+  timeLimitSeconds: 300
+  hasMoveLimit: 0
+  moveLimit: 50
+  specialRule: "Experi\xEAncia em todas as fases do jogo"
+  useCustomStartPosition: 0
+  customFenPosition: 
+  starsForWin: 3
+  starsForTimeBonus: 1
+  baseExperience: 900
+  preGameDialogue:
+  - speaker: Veterano
+    text: "Em 40 anos, j\xE1 vi de tudo. Vamos ver se voc\xEA me surpreende."
+    portrait: {fileID: 0}
+  - speaker: Veterano
+    text: "Jovem, prepare-se para uma li\xE7\xE3o de xadrez!"
+    portrait: {fileID: 0}
+  postWinDialogue:
+  - speaker: Veterano
+    text: "Incr\xEDvel... voc\xEA me surpreendeu! A nova gera\xE7\xE3o \xE9 forte!"
+    portrait: {fileID: 0}
+  - speaker: Mentor
+    text: "Voc\xEA venceu um veterano! Est\xE1 quase l\xE1!"
+    portrait: {fileID: 0}
+  postLoseDialogue:
+  - speaker: Veterano
+    text: "A experi\xEAncia sempre vence, jovem."
+    portrait: {fileID: 0}

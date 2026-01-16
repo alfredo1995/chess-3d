@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a57e28521618f134295dde6e6cf92019, type: 3}
+  m_Name: Level08_Gambito
+  m_EditorClassIdentifier: 
+  levelName: O Mestre dos Gambitos
+  levelNumber: 7
+  storyText: "Adora sacrificar pe\xE7as por posi\xE7\xE3o e ataque!"
+  levelIcon: {fileID: 0}
+  requiredLevel: 7
+  requiredStars: 18
+  aiDepth: 4
+  aiPlaysWhite: 1
+  aiPersonality: 0
+  bossDescription: Especialista em Gambitos
+  hasTimeLimit: 0
+  timeLimitSeconds: 300
+  hasMoveLimit: 0
+  moveLimit: 50
+  specialRule: "Pode sacrificar pe\xE7as para ataque devastador"
+  useCustomStartPosition: 0
+  customFenPosition: 
+  starsForWin: 3
+  starsForTimeBonus: 1
+  baseExperience: 450
+  preGameDialogue:
+  - speaker: Gambito
+    text: "Pe\xE7as? Quem precisa delas quando se tem ataque!"
+    portrait: {fileID: 0}
+  - speaker: Gambito
+    text: Vou sacrificar tudo pelo seu rei!
+    portrait: {fileID: 0}
+  postWinDialogue:
+  - speaker: Gambito
+    text: "Meus sacrif\xEDcios n\xE3o foram suficientes..."
+    portrait: {fileID: 0}
+  postLoseDialogue:
+  - speaker: Gambito
+    text: "O sacrif\xEDcio vale a vit\xF3ria!"
+    portrait: {fileID: 0}

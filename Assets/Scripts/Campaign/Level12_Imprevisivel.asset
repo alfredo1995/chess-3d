@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a57e28521618f134295dde6e6cf92019, type: 3}
+  m_Name: Level12_Imprevisivel
+  m_EditorClassIdentifier: 
+  levelName: "O Imprevis\xEDvel"
+  levelNumber: 11
+  storyText: "Nunca se sabe o que ele vai jogar! Estrat\xE9gia ca\xF3tica mas efetiva."
+  levelIcon: {fileID: 0}
+  requiredLevel: 11
+  requiredStars: 30
+  aiDepth: 5
+  aiPlaysWhite: 1
+  aiPersonality: 3
+  bossDescription: Mestre do Caos
+  hasTimeLimit: 0
+  timeLimitSeconds: 300
+  hasMoveLimit: 0
+  moveLimit: 50
+  specialRule: "Joga de forma imprevis\xEDvel e n\xE3o-convencional"
+  useCustomStartPosition: 0
+  customFenPosition: 
+  starsForWin: 3
+  starsForTimeBonus: 1
+  baseExperience: 750
+  preGameDialogue:
+  - speaker: "Imprevis\xEDvel"
+    text: "Regras? Onde estamos indo, n\xE3o precisamos de regras!"
+    portrait: {fileID: 0}
+  - speaker: "Imprevis\xEDvel"
+    text: "Bem... temos que seguir as regras do xadrez, mas minha estrat\xE9gia \xE9
+      um mist\xE9rio!"
+    portrait: {fileID: 0}
+  postWinDialogue:
+  - speaker: "Imprevis\xEDvel"
+    text: "Voc\xEA decifrou meu caos! Surpreendente!"
+    portrait: {fileID: 0}
+  postLoseDialogue:
+  - speaker: "Imprevis\xEDvel"
+    text: O caos prevaleceu! Hahaha!
+    portrait: {fileID: 0}

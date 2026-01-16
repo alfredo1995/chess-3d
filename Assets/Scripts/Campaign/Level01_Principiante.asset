@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a57e28521618f134295dde6e6cf92019, type: 3}
+  m_Name: Level01_Principiante
+  m_EditorClassIdentifier: 
+  levelName: O Principiante
+  levelNumber: 0
+  storyText: "Seu primeiro desafio! Um oponente iniciante que ainda est\xE1 aprendendo."
+  levelIcon: {fileID: 0}
+  requiredLevel: 0
+  requiredStars: 0
+  aiDepth: 2
+  aiPlaysWhite: 0
+  aiPersonality: 1
+  bossDescription: Jogador Novato
+  hasTimeLimit: 0
+  timeLimitSeconds: 300
+  hasMoveLimit: 0
+  moveLimit: 50
+  specialRule: 
+  useCustomStartPosition: 0
+  customFenPosition: 
+  starsForWin: 3
+  starsForTimeBonus: 0
+  baseExperience: 100
+  preGameDialogue:
+  - speaker: Mentor
+    text: "Bem-vindo \xE0 sua jornada no xadrez! Este \xE9 seu primeiro desafio."
+    portrait: {fileID: 0}
+  - speaker: Mentor
+    text: "Seu oponente \xE9 um iniciante. Jogue com calma e aplique o que aprendeu!"
+    portrait: {fileID: 0}
+  postWinDialogue:
+  - speaker: Mentor
+    text: "Excelente primeira vit\xF3ria! Voc\xEA est\xE1 no caminho certo!"
+    portrait: {fileID: 0}
+  postLoseDialogue:
+  - speaker: Mentor
+    text: "N\xE3o desanime! Cada derrota \xE9 uma li\xE7\xE3o. Tente novamente!"
+    portrait: {fileID: 0}

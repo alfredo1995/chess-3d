@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: afb8ec5f8e648514c80587457cc0e567, type: 3}
+  m_Name: Step09_Xeque
+  m_EditorClassIdentifier: 
+  stepTitle: Xeque
+  stepDescription: "Quando o Rei est\xE1 sendo atacado, ele est\xE1 em \"Xeque\".
+    Voc\xEA DEVE sair do xeque movendo o Rei, bloqueando o ataque ou capturando a
+    pe\xE7a atacante."
+  stepIndex: 8
+  highlightPiece: 0
+  pieceToHighlight: 
+  highlightPosition: {x: 0, y: 0}
+  usesCustomBoard: 0
+  fenPosition: 
+  requiresMove: 0
+  requiredFrom: {x: 0, y: 0}
+  requiredTo: {x: 0, y: 0}
+  allowAnyMove: 0
+  completionMessage: Entendido! Sempre proteja seu Rei do xeque!
+  autoCompleteDelay: 6

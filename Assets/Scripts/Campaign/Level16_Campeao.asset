@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a57e28521618f134295dde6e6cf92019, type: 3}
+  m_Name: Level16_Campeao
+  m_EditorClassIdentifier: 
+  levelName: "O Campe\xE3o Regional"
+  levelNumber: 15
+  storyText: "Campe\xE3o de torneios regionais. Um verdadeiro mestre!"
+  levelIcon: {fileID: 0}
+  requiredLevel: 15
+  requiredStars: 42
+  aiDepth: 6
+  aiPlaysWhite: 1
+  aiPersonality: 5
+  bossDescription: "Campe\xE3o Regional"
+  hasTimeLimit: 1
+  timeLimitSeconds: 900
+  hasMoveLimit: 0
+  moveLimit: 50
+  specialRule: "15 minutos para vencer um campe\xE3o"
+  useCustomStartPosition: 0
+  customFenPosition: 
+  starsForWin: 3
+  starsForTimeBonus: 1
+  baseExperience: 1000
+  preGameDialogue:
+  - speaker: "Campe\xE3o"
+    text: "Sou campe\xE3o h\xE1 3 anos seguidos. Voc\xEA tem coragem de me desafiar?"
+    portrait: {fileID: 0}
+  - speaker: Mentor
+    text: "Este \xE9 um advers\xE1rio de elite! D\xEA o seu melhor!"
+    portrait: {fileID: 0}
+  postWinDialogue:
+  - speaker: "Campe\xE3o"
+    text: "Voc\xEA... me venceu? Inacredit\xE1vel! Voc\xEA tem talento excepcional!"
+    portrait: {fileID: 0}
+  postLoseDialogue:
+  - speaker: "Campe\xE3o"
+    text: "E \xE9 por isso que sou campe\xE3o!"
+    portrait: {fileID: 0}

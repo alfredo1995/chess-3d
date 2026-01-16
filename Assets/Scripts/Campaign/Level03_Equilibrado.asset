@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a57e28521618f134295dde6e6cf92019, type: 3}
+  m_Name: Level03_Equilibrado
+  m_EditorClassIdentifier: 
+  levelName: O Equilibrado
+  levelNumber: 2
+  storyText: Um jogador balanceado que sabe quando atacar e quando defender.
+  levelIcon: {fileID: 0}
+  requiredLevel: 2
+  requiredStars: 3
+  aiDepth: 3
+  aiPlaysWhite: 0
+  aiPersonality: 2
+  bossDescription: Jogador Balanceado
+  hasTimeLimit: 0
+  timeLimitSeconds: 300
+  hasMoveLimit: 0
+  moveLimit: 50
+  specialRule: 
+  useCustomStartPosition: 0
+  customFenPosition: 
+  starsForWin: 3
+  starsForTimeBonus: 1
+  baseExperience: 200
+  preGameDialogue:
+  - speaker: Equilibrado
+    text: "O equil\xEDbrio \xE9 a chave para a vit\xF3ria. Vamos jogar!"
+    portrait: {fileID: 0}
+  postWinDialogue:
+  - speaker: Equilibrado
+    text: "Voc\xEA encontrou o equil\xEDbrio perfeito. Parab\xE9ns!"
+    portrait: {fileID: 0}
+  postLoseDialogue:
+  - speaker: Equilibrado
+    text: "O equil\xEDbrio prevaleceu desta vez."
+    portrait: {fileID: 0}

@@ -1,0 +1,52 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a57e28521618f134295dde6e6cf92019, type: 3}
+  m_Name: Level10_Endgame
+  m_EditorClassIdentifier: 
+  levelName: O Especialista em Finais
+  levelNumber: 9
+  storyText: Domina todos os finais de partida. Um verdadeiro desafio!
+  levelIcon: {fileID: 0}
+  requiredLevel: 9
+  requiredStars: 24
+  aiDepth: 5
+  aiPlaysWhite: 1
+  aiPersonality: 4
+  bossDescription: Mestre dos Finais
+  hasTimeLimit: 0
+  timeLimitSeconds: 300
+  hasMoveLimit: 0
+  moveLimit: 50
+  specialRule: Joga perfeitamente nos finais de partida
+  useCustomStartPosition: 0
+  customFenPosition: 
+  starsForWin: 3
+  starsForTimeBonus: 1
+  baseExperience: 600
+  preGameDialogue:
+  - speaker: Endgame
+    text: "O jogo s\xF3 come\xE7a quando chega ao final. Vamos l\xE1!"
+    portrait: {fileID: 0}
+  - speaker: Mentor
+    text: "Este \xE9 um advers\xE1rio dif\xEDcil! Use sua t\xE9cnica de finais!"
+    portrait: {fileID: 0}
+  postWinDialogue:
+  - speaker: Endgame
+    text: "Seus finais s\xE3o excelentes! Voc\xEA est\xE1 pronto para desafios maiores."
+    portrait: {fileID: 0}
+  - speaker: Mentor
+    text: "Incr\xEDvel! Voc\xEA dominou os finais!"
+    portrait: {fileID: 0}
+  postLoseDialogue:
+  - speaker: Endgame
+    text: Precisa estudar mais os finais!
+    portrait: {fileID: 0}

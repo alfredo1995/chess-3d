@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: afb8ec5f8e648514c80587457cc0e567, type: 3}
+  m_Name: Step04_Knight
+  m_EditorClassIdentifier: 
+  stepTitle: O Cavalo
+  stepDescription: "O cavalo move-se em \"L\": 2 casas em uma dire\xE7\xE3o e 1 perpendicular.
+    Ele pode pular outras pe\xE7as! Mova o cavalo branco."
+  stepIndex: 3
+  highlightPiece: 1
+  pieceToHighlight: 
+  highlightPosition: {x: 1, y: 0}
+  usesCustomBoard: 0
+  fenPosition: 
+  requiresMove: 1
+  requiredFrom: {x: 1, y: 0}
+  requiredTo: {x: 2, y: 2}
+  allowAnyMove: 0
+  completionMessage: "\xD3timo! O cavalo saltou em formato de \"L\"."
+  autoCompleteDelay: 0

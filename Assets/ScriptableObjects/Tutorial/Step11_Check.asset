@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: afb8ec5f8e648514c80587457cc0e567, type: 3}
+  m_Name: Step11_Check
+  m_EditorClassIdentifier: 
+  stepTitle: Xeque
+  stepDescription: "Quando o rei est\xE1 sob ataque direto, ele est\xE1 em \"xeque\".
+    O jogador DEVE tirar o rei do xeque: movendo o rei, bloqueando o ataque, ou capturando
+    a pe\xE7a atacante. D\xEA xeque no rei preto com a rainha!"
+  stepIndex: 10
+  highlightPiece: 1
+  pieceToHighlight: 
+  highlightPosition: {x: 3, y: 3}
+  usesCustomBoard: 1
+  fenPosition: r3k2r/8/8/8/3Q4/8/8/4K3 w - - 0 1
+  requiresMove: 1
+  requiredFrom: {x: 3, y: 3}
+  requiredTo: {x: 4, y: 4}
+  allowAnyMove: 0
+  completionMessage: "Xeque! O rei preto est\xE1 sob ataque."
+  autoCompleteDelay: 0

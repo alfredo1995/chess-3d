@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a57e28521618f134295dde6e6cf92019, type: 3}
+  m_Name: Level06_Tatico
+  m_EditorClassIdentifier: 
+  levelName: "O T\xE1tico"
+  levelNumber: 5
+  storyText: "Um especialista em t\xE1ticas! Cuidado com garfos, pregaduras e ataques
+    duplos!"
+  levelIcon: {fileID: 0}
+  requiredLevel: 5
+  requiredStars: 12
+  aiDepth: 4
+  aiPlaysWhite: 1
+  aiPersonality: 3
+  bossDescription: "Especialista T\xE1tico"
+  hasTimeLimit: 0
+  timeLimitSeconds: 300
+  hasMoveLimit: 0
+  moveLimit: 50
+  specialRule: Especialista em garfos e pregaduras
+  useCustomStartPosition: 0
+  customFenPosition: 
+  starsForWin: 3
+  starsForTimeBonus: 1
+  baseExperience: 350
+  preGameDialogue:
+  - speaker: "T\xE1tico"
+    text: "Voc\xEA conhece o garfo duplo? E a pregadura? Prepare-se!"
+    portrait: {fileID: 0}
+  - speaker: Mentor
+    text: "Cuidado com t\xE1ticas! Analise cada movimento antes de jogar."
+    portrait: {fileID: 0}
+  postWinDialogue:
+  - speaker: "T\xE1tico"
+    text: "Voc\xEA viu todas as minhas t\xE1ticas! Incr\xEDvel!"
+    portrait: {fileID: 0}
+  postLoseDialogue:
+  - speaker: "T\xE1tico"
+    text: "Caiu na minha armadilha t\xE1tica!"
+    portrait: {fileID: 0}

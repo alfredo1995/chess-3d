@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8cb192a35bc77a34abf2693334f6d0ad, type: 3}
+  m_Name: Puzzle_M1_06
+  m_EditorClassIdentifier: 
+  puzzleName: Mate de Bispo
+  puzzleId: mate1_006
+  description: Os bispos nas diagonais podem ser letais!
+  difficulty: 1
+  puzzleType: 0
+  fenPosition: r1bqk2r/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 1
+  whiteToMove: 1
+  solutionMoves:
+  - from: {x: 5, y: 2}
+    to: {x: 5, y: 6}
+    isPlayerMove: 1
+  movesToMate: 1
+  hint1: O bispo em c4 aponta para o rei
+  hint2: O cavalo pode ajudar com um xeque
+  hint3: "Nf7# \xE9 mate com ajuda do bispo!"
+  starsForCompletion: 3
+  baseScore: 150

@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a57e28521618f134295dde6e6cf92019, type: 3}
+  m_Name: Level09_Posicional
+  m_EditorClassIdentifier: 
+  levelName: O Posicional
+  levelNumber: 8
+  storyText: "Joga pela melhor posi\xE7\xE3o das pe\xE7as, n\xE3o por ataques diretos."
+  levelIcon: {fileID: 0}
+  requiredLevel: 8
+  requiredStars: 21
+  aiDepth: 4
+  aiPlaysWhite: 0
+  aiPersonality: 1
+  bossDescription: Mestre Posicional
+  hasTimeLimit: 0
+  timeLimitSeconds: 300
+  hasMoveLimit: 0
+  moveLimit: 50
+  specialRule: "Foca em controle de casas centrais e estrutura de pe\xF5es"
+  useCustomStartPosition: 0
+  customFenPosition: 
+  starsForWin: 3
+  starsForTimeBonus: 1
+  baseExperience: 500
+  preGameDialogue:
+  - speaker: Posicional
+    text: "A posi\xE7\xE3o \xE9 tudo. N\xE3o \xE9 sobre ataques r\xE1pidos."
+    portrait: {fileID: 0}
+  postWinDialogue:
+  - speaker: Posicional
+    text: "Sua posi\xE7\xE3o estava impec\xE1vel. Bem jogado!"
+    portrait: {fileID: 0}
+  postLoseDialogue:
+  - speaker: Posicional
+    text: "Viu? Posi\xE7\xE3o vence sempre!"
+    portrait: {fileID: 0}

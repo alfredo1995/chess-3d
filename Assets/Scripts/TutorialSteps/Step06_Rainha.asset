@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: afb8ec5f8e648514c80587457cc0e567, type: 3}
+  m_Name: Step06_Rainha
+  m_EditorClassIdentifier: 
+  stepTitle: A Rainha
+  stepDescription: "A Rainha \xE9 a pe\xE7a mais poderosa! Ela move-se em linha reta
+    OU diagonal, quantas casas quiser. Combina os movimentos da Torre e do Bispo."
+  stepIndex: 5
+  highlightPiece: 1
+  pieceToHighlight: 
+  highlightPosition: {x: 3, y: 0}
+  usesCustomBoard: 0
+  fenPosition: 
+  requiresMove: 0
+  requiredFrom: {x: 3, y: 0}
+  requiredTo: {x: 5, y: 2}
+  allowAnyMove: 0
+  completionMessage: Perfeito! A Rainha domina o tabuleiro!
+  autoCompleteDelay: 5

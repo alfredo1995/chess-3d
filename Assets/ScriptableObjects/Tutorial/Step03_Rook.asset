@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: afb8ec5f8e648514c80587457cc0e567, type: 3}
+  m_Name: Step03_Rook
+  m_EditorClassIdentifier: 
+  stepTitle: A Torre
+  stepDescription: A torre move-se em linha reta (horizontal ou vertical) por quantas
+    casas quiser. Mova a torre branca da esquerda para o centro do tabuleiro.
+  stepIndex: 2
+  highlightPiece: 1
+  pieceToHighlight: 
+  highlightPosition: {x: 0, y: 0}
+  usesCustomBoard: 1
+  fenPosition: rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/R6R w KQkq - 0 1
+  requiresMove: 1
+  requiredFrom: {x: 0, y: 0}
+  requiredTo: {x: 4, y: 0}
+  allowAnyMove: 0
+  completionMessage: Excelente! A torre se moveu horizontalmente pelo tabuleiro.
+  autoCompleteDelay: 0
