@@ -258,7 +258,12 @@ public class TutorialManager : MonoBehaviour
     {
         if (chessboardManager != null)
         {
-            Debug.Log($"Loading FEN: {fen}");
+            Debug.Log($"Loading FEN for tutorial: {fen}");
+            chessboardManager.LoadFromFEN(fen);
+        }
+        else
+        {
+            Debug.LogError("ChessboardManager not assigned to TutorialManager!");
         }
     }
 

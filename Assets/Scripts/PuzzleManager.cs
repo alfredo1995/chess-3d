@@ -210,7 +210,12 @@ public class PuzzleManager : MonoBehaviour
     {
         if (chessboardManager != null)
         {
-            Debug.Log($"Loading FEN: {fen}");
+            Debug.Log($"Loading FEN for puzzle: {fen}");
+            chessboardManager.LoadFromFEN(fen);
+        }
+        else
+        {
+            Debug.LogError("ChessboardManager not assigned to PuzzleManager!");
         }
     }
 

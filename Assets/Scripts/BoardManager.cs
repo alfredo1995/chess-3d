@@ -228,6 +228,8 @@ public class BoardManager : MonoBehaviour
                     AudioManager.Instance.PlayMoveSound();
                 }
             }
+
+            NotifyMoveToManagers(fromX, fromY, x, y);
         }
 
         if (previousMat != null)
@@ -265,7 +267,7 @@ public class BoardManager : MonoBehaviour
         }
     }
 
-    private void SpawnChessman(int index, int x, int y, bool isWhite)
+    public void SpawnChessman(int index, int x, int y, bool isWhite)
     {
         if (chessmanPrefabs == null || chessmanPrefabs.Count == 0)
         {
@@ -569,6 +571,27 @@ public class BoardManager : MonoBehaviour
 #else
         return "unknown";
 #endif
+    }
+
+    private void NotifyMoveToManagers(int fromX, int fromY, int toX, int toY)
+    {
+        Vector2Int from = new Vector2Int(fromX, fromY);
+        Vector2Int to = new Vector2Int(toX, toY);
+
+        if (TutorialManager.Instance != null && TutorialManager.Instance.isActiveAndEnabled)
+        {
+            TutorialManager.Instance.ValidateMove(from, to);
+        }
+
+        if (PuzzleManager.Instance != null && PuzzleManager.Instance.isActiveAndEnabled)
+        {
+            PuzzleManager.Instance.ValidateMove(from, to);
+        }
+
+        if (CampaignManager.Instance != null && CampaignManager.Instance.isActiveAndEnabled)
+        {
+            CampaignManager.Instance.ValidateMove(from, to);
+        }
     }
 }
 

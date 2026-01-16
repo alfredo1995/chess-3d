@@ -70,6 +70,10 @@ public class CampaignUI : MonoBehaviour
     public void ShowLevelSelection()
     {
         HideAll();
+        
+        // Ativa o container pai primeiro
+        if (transform.parent != null)
+            transform.parent.gameObject.SetActive(true);
 
         if (levelSelectionPanel != null)
             levelSelectionPanel.SetActive(true);

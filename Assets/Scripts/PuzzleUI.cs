@@ -36,6 +36,7 @@ public class PuzzleUI : MonoBehaviour
     public Button mediumButton;
     public Button hardButton;
     public Button expertButton;
+    public Button backButton;
 
     [Header("Colors")]
     public Color starActiveColor = Color.yellow;
@@ -75,11 +76,19 @@ public class PuzzleUI : MonoBehaviour
 
         if (expertButton != null)
             expertButton.onClick.AddListener(() => StartRandomPuzzle(PuzzleDifficulty.Expert));
+
+        if (backButton != null)
+            backButton.onClick.AddListener(OnBackClicked);
     }
 
     public void ShowSelection()
     {
         HideAll();
+        
+        // Ativa o container pai primeiro
+        if (transform.parent != null)
+            transform.parent.gameObject.SetActive(true);
+        
         if (selectionPanel != null)
             selectionPanel.SetActive(true);
     }
@@ -197,6 +206,16 @@ public class PuzzleUI : MonoBehaviour
     private void OnExitClicked()
     {
         HideAll();
+        
+        // Desativa o container pai
+        if (transform.parent != null)
+            transform.parent.gameObject.SetActive(false);
+        
+        ModernMenuUI menuUI = FindFirstObjectByType<ModernMenuUI>();
+        if (menuUI != null && menuUI.mainMenuPanel != null)
+        {
+            menuUI.mainMenuPanel.SetActive(true);
+        }
     }
 
     private void OnNextPuzzleClicked()
@@ -207,6 +226,31 @@ public class PuzzleUI : MonoBehaviour
     private void OnBackToMenuClicked()
     {
         HideAll();
+        
+        // Desativa o container pai
+        if (transform.parent != null)
+            transform.parent.gameObject.SetActive(false);
+        
+        ModernMenuUI menuUI = FindFirstObjectByType<ModernMenuUI>();
+        if (menuUI != null && menuUI.mainMenuPanel != null)
+        {
+            menuUI.mainMenuPanel.SetActive(true);
+        }
+    }
+
+    private void OnBackClicked()
+    {
+        HideAll();
+        
+        // Desativa o container pai
+        if (transform.parent != null)
+            transform.parent.gameObject.SetActive(false);
+        
+        ModernMenuUI menuUI = FindFirstObjectByType<ModernMenuUI>();
+        if (menuUI != null && menuUI.mainMenuPanel != null)
+        {
+            menuUI.mainMenuPanel.SetActive(true);
+        }
     }
 
     private void StartRandomPuzzle(PuzzleDifficulty difficulty)

@@ -8,6 +8,8 @@ public class ModernMenuUI : MonoBehaviour
     public GameObject mainMenuPanel;
     public GameObject settingsPanel;
     public GameObject tutorialPanel;
+    public GameObject puzzleUIContainer;
+    public GameObject campaignUIContainer;
 
     [Header("Main Menu Buttons")]
     public Button playButton;
@@ -63,9 +65,14 @@ public class ModernMenuUI : MonoBehaviour
         if (GameStateManager.Instance.CurrentState == GameState.MainMenu)
         {
             // Só volta ao menu principal se NENHUM painel estiver ativo
+            bool puzzleActive = puzzleUIContainer != null && puzzleUIContainer.activeSelf;
+            bool campaignActive = campaignUIContainer != null && campaignUIContainer.activeSelf;
+            bool tutorialActive = tutorialPanel != null && tutorialPanel.activeSelf;
+            bool settingsActive = settingsPanel != null && settingsPanel.activeSelf;
+            
+            // Se nenhum UI especial está ativo, mostra o menu principal
             if (mainMenuPanel != null && !mainMenuPanel.activeSelf && 
-                !settingsPanel.activeSelf && 
-                (tutorialPanel == null || !tutorialPanel.activeSelf))
+                !settingsActive && !tutorialActive && !puzzleActive && !campaignActive)
             {
                 ShowMainMenu();
             }
@@ -279,21 +286,45 @@ public class ModernMenuUI : MonoBehaviour
 
     private void OnPuzzleModeClicked()
     {
+        Debug.Log("Modo Puzzles clicado");
+        
         PuzzleUI puzzleUI = FindFirstObjectByType<PuzzleUI>();
         if (puzzleUI != null)
         {
+            if (mainMenuPanel != null)
+                mainMenuPanel.SetActive(false);
+            
+            if (tutorialPanel != null)
+                tutorialPanel.SetActive(false);
+            
             puzzleUI.ShowSelection();
-            ShowMainMenu();
+            Debug.Log("PuzzleUI.ShowSelection() chamado");
+        }
+        else
+        {
+            Debug.LogError("PuzzleUI não encontrado na cena!");
         }
     }
 
     private void OnCampaignModeClicked()
     {
+        Debug.Log("Modo Campanha clicado");
+        
         CampaignUI campaignUI = FindFirstObjectByType<CampaignUI>();
         if (campaignUI != null)
         {
+            if (mainMenuPanel != null)
+                mainMenuPanel.SetActive(false);
+            
+            if (tutorialPanel != null)
+                tutorialPanel.SetActive(false);
+            
             campaignUI.ShowLevelSelection();
-            ShowMainMenu();
+            Debug.Log("CampaignUI.ShowLevelSelection() chamado");
+        }
+        else
+        {
+            Debug.LogError("CampaignUI não encontrado na cena!");
         }
     }
 

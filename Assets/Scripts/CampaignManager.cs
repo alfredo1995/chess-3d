@@ -167,6 +167,13 @@ public class CampaignManager : MonoBehaviour
         return 1 + (playerExperience / 100);
     }
 
+    public void ValidateMove(Vector2Int from, Vector2Int to)
+    {
+        if (currentLevel == null) return;
+
+        Debug.Log($"Movimento detectado na campanha: {from} -> {to}");
+    }
+
     private void LoadProgress()
     {
         totalStars = PlayerPrefs.GetInt("CampaignTotalStars", 0);
