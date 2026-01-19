@@ -211,6 +211,43 @@ public class BoardManager : MonoBehaviour
                     EnPassantMove[1] = y + 1;
             }
 
+            // Roque (Castling)
+            if (selectedChessman.GetType() == typeof(King) && !((King)selectedChessman).hasMoved)
+            {
+                // Roque do lado do rei (kingside - curto)
+                if (x == 6 && fromX == 4)
+                {
+                    Chessman rook = Chessmans[7, y];
+                    if (rook != null && rook is Rook)
+                    {
+                        Chessmans[7, y] = null;
+                        rook.transform.position = GetTileCenter(5, y);
+                        rook.SetPosition(5, y);
+                        Chessmans[5, y] = rook;
+                        ((Rook)rook).hasMoved = true;
+                    }
+                }
+                // Roque do lado da dama (queenside - longo)
+                else if (x == 2 && fromX == 4)
+                {
+                    Chessman rook = Chessmans[0, y];
+                    if (rook != null && rook is Rook)
+                    {
+                        Chessmans[0, y] = null;
+                        rook.transform.position = GetTileCenter(3, y);
+                        rook.SetPosition(3, y);
+                        Chessmans[3, y] = rook;
+                        ((Rook)rook).hasMoved = true;
+                    }
+                }
+            }
+
+            // Marca que o rei ou torre se moveu
+            if (selectedChessman.GetType() == typeof(King))
+                ((King)selectedChessman).hasMoved = true;
+            else if (selectedChessman.GetType() == typeof(Rook))
+                ((Rook)selectedChessman).hasMoved = true;
+
             Chessmans[selectedChessman.CurrentX, selectedChessman.CurrentY] = null;
             selectedChessman.transform.position = GetTileCenter(x, y);
             selectedChessman.SetPosition(x, y);
@@ -323,11 +360,11 @@ public class BoardManager : MonoBehaviour
 
         /////// White ///////
 
-        // King
-        SpawnChessman(0, 3, 0, true);
+        // Queen (d1 - coluna 3)
+        SpawnChessman(1, 3, 0, true);
 
-        // Queen
-        SpawnChessman(1, 4, 0, true);
+        // King (e1 - coluna 4)
+        SpawnChessman(0, 4, 0, true);
 
         // Rooks
         SpawnChessman(2, 0, 0, true);
@@ -350,11 +387,11 @@ public class BoardManager : MonoBehaviour
 
         /////// Black ///////
 
-        // King
-        SpawnChessman(6, 4, 7, false);
-
-        // Queen
+        // Queen (d8 - coluna 3)
         SpawnChessman(7, 3, 7, false);
+
+        // King (e8 - coluna 4)
+        SpawnChessman(6, 4, 7, false);
 
         // Rooks
         SpawnChessman(8, 0, 7, false);

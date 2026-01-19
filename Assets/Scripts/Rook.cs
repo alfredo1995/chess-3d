@@ -1,8 +1,10 @@
-﻿using System.Collections;
+using System.Collections;
 using UnityEngine;
 
 public class Rook : Chessman
 {
+    public bool hasMoved = false;
+
     public override bool[,] PossibleMoves()
     {
         bool[,] r = new bool[8, 8];
@@ -52,7 +54,4 @@ public class Rook : Chessman
 
         return r;
     }
-
-
-
 }

@@ -11,6 +11,9 @@ public class ModernMenuUI : MonoBehaviour
     public GameObject puzzleUIContainer;
     public GameObject campaignUIContainer;
 
+    [Header("UI Elements")]
+    public GameObject cameraControlsText;
+
     [Header("Main Menu Buttons")]
     public Button playButton;
     public Button tutorialButton;
@@ -184,6 +187,7 @@ public class ModernMenuUI : MonoBehaviour
         if (mainMenuPanel != null) mainMenuPanel.SetActive(true);
         if (settingsPanel != null) settingsPanel.SetActive(false);
         if (tutorialPanel != null) tutorialPanel.SetActive(false);
+        if (cameraControlsText != null) cameraControlsText.SetActive(true);
     }
 
     private void ShowSettings()
@@ -191,6 +195,7 @@ public class ModernMenuUI : MonoBehaviour
         if (mainMenuPanel != null) mainMenuPanel.SetActive(false);
         if (settingsPanel != null) settingsPanel.SetActive(true);
         if (tutorialPanel != null) tutorialPanel.SetActive(false);
+        if (cameraControlsText != null) cameraControlsText.SetActive(false);
     }
 
     private void ShowTutorial()
@@ -220,11 +225,15 @@ public class ModernMenuUI : MonoBehaviour
             Debug.LogError("tutorialPanel é NULL!");
         }
         
+        if (cameraControlsText != null) cameraControlsText.SetActive(false);
+        
         Debug.Log("ShowTutorial() concluído");
     }
 
     private void OnPlayClicked()
     {
+        if (cameraControlsText != null) cameraControlsText.SetActive(false);
+        
         if (GameStateManager.Instance != null)
         {
             GameStateManager.Instance.StartGame(aiEnabled, aiPlaysWhite, aiDepth);
@@ -242,6 +251,7 @@ public class ModernMenuUI : MonoBehaviour
     {
         if (mainMenuPanel != null) mainMenuPanel.SetActive(false);
         if (settingsPanel != null) settingsPanel.SetActive(false);
+        if (cameraControlsText != null) cameraControlsText.SetActive(false);
         
         MultiplayerMenuUI multiplayerUI = FindFirstObjectByType<MultiplayerMenuUI>();
         if (multiplayerUI != null)
@@ -297,6 +307,9 @@ public class ModernMenuUI : MonoBehaviour
             if (tutorialPanel != null)
                 tutorialPanel.SetActive(false);
             
+            if (cameraControlsText != null)
+                cameraControlsText.SetActive(false);
+            
             puzzleUI.ShowSelection();
             Debug.Log("PuzzleUI.ShowSelection() chamado");
         }
@@ -318,6 +331,9 @@ public class ModernMenuUI : MonoBehaviour
             
             if (tutorialPanel != null)
                 tutorialPanel.SetActive(false);
+            
+            if (cameraControlsText != null)
+                cameraControlsText.SetActive(false);
             
             campaignUI.ShowLevelSelection();
             Debug.Log("CampaignUI.ShowLevelSelection() chamado");

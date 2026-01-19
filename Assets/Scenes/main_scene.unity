@@ -1882,7 +1882,7 @@ MonoBehaviour:
   boardCenter: {x: 3.5, y: 0, z: 3.5}
   distance: 12
   pitch: 35
-  yaw: 0
+  yaw: 45
   rotationSpeed: 100
   mouseRotationSpeed: 1.5
   minDistance: 5
@@ -2443,8 +2443,7 @@ MonoBehaviour:
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_fontSharedMaterials:
-  - {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
@@ -6794,6 +6793,7 @@ MonoBehaviour:
   tutorialPanel: {fileID: 1981275549}
   puzzleUIContainer: {fileID: 1960041011}
   campaignUIContainer: {fileID: 2006438320}
+  cameraControlsText: {fileID: 334156153}
   playButton: {fileID: 357437967}
   tutorialButton: {fileID: 944100563}
   multiplayerButton: {fileID: 1834895093}
