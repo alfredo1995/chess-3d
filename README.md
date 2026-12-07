@@ -1,5 +1,5 @@
 # One Day Project: 3D Chess
-3D Chess Game made in Unity.
+3D Chess Game made in Unity. 
 
 ![Board Screenshot](board.png)
 
